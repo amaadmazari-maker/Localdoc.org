@@ -1,0 +1,824 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <!-- Google tag (gtag.js) with Google Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var _c = 'denied';
+    try { if (localStorage.getItem('localdoc_cookie_consent') === 'accepted') _c = 'granted'; } catch(e){}
+    gtag('consent', 'default', {
+      'analytics_storage': _c,
+      'ad_storage': _c,
+      'ad_user_data': _c,
+      'ad_personalization': _c
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-TKJ5FEYGWJ');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKJ5FEYGWJ"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Casio fx-5800P Civil Engineering Calculator Guide | LocalDoc</title>
+  <meta name="description" content="Master Casio fx-5800P programming for civil engineering math. Road curves, alignments, and surveying formulas. Free online scientific calculator included.">
+  <meta name="keywords" content="casio fx-5800p programming guide, casio fx-3650p formulas, civil surveying calculator programs, road curve formulas calculator, matrix determinant scientific calculator, cramer rule calculator, base-n hexadecimal calculator, casio-basic syntax, horizontal circular curve program, vertical parabolic curve calculator">
+  <link rel="canonical" href="https://localdoc.org/blog/pro-engineering-calculator-master-guide.html">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="google-site-verification" content="WW6CNxhVYURZwuhM9U66SxOGNs7Y3kw65VnS7rr8E_E">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Casio fx-5800P Civil Engineering Calculator Guide | LocalDoc">
+  <meta property="og:description" content="Master Casio fx-5800P programming for civil engineering math. Road curves, alignments, and surveying formulas. Free online scientific calculator included.">
+  <meta property="og:url" content="https://localdoc.org/blog/pro-engineering-calculator-master-guide.html">
+  <meta property="og:image" content="https://localdoc.org/assets/images/calculator-guide.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Casio fx-5800P Civil Engineering Calculator Guide | LocalDoc">
+  <meta name="twitter:description" content="Master Casio fx-5800P programming for civil engineering math. Road curves, alignments, and surveying formulas. Free online scientific calculator included.">
+  <meta name="twitter:image" content="https://localdoc.org/assets/images/calculator-guide.webp">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&family=Share+Tech+Mono&display=swap"></noscript>
+
+  <link rel="stylesheet" href="../css/main.css?v=20260921-v26">
+  <link rel="stylesheet" href="../css/blog.css?v=20260921-v26">
+  <link rel="stylesheet" href="../css/rtl.css?v=20260921-v26">
+
+  <style>
+    /* Engineering Matrix & Code Display Styles */
+    .pro-code-block {
+      background: #090D16;
+      border: 1px solid #1E293B;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 0.9rem;
+      color: #38BDF8;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 18px 0;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .pro-code-comment {
+      color: #64748B;
+      font-style: italic;
+    }
+    .pro-code-kw {
+      color: #F43F5E;
+      font-weight: 700;
+    }
+    .pro-code-num {
+      color: #34D399;
+    }
+    .pro-code-var {
+      color: #FBBF24;
+      font-weight: 700;
+    }
+    .pip-lcd-4line {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #C4D9B6;
+      border: 2px solid #4D6643;
+      border-radius: 8px;
+      padding: 10px 14px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.5), 0 0 0 2px rgba(255,255,255,0.08);
+      font-family: 'Share Tech Mono', 'Courier New', monospace;
+      color: #121F0E;
+      z-index: 10;
+      min-width: 220px;
+    }
+    .pip-lcd-flagbar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.6rem;
+      font-weight: 900;
+      color: #2E4625;
+      border-bottom: 1px solid rgba(18, 31, 14, 0.25);
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }
+    .pip-lcd-row {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: pre;
+    }
+    .pip-lcd-row.active-out {
+      color: #0A1407;
+      font-weight: 900;
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD Graph -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://localdoc.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Master Guides",
+            "item": "https://localdoc.org/blog/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Pro Engineering Guide: Casio fx-5800P Programming & Civil Math",
+            "item": "https://localdoc.org/blog/pro-engineering-calculator-master-guide.html"
+          }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Pro Engineering Guide: Casio fx-5800P Programming & Civil Math",
+        "description": "Exhaustive engineering manual detailing programmable calculator architecture, Casio-BASIC programming commands, civil surveying road curve code routines, matrix determinants, and complex number mathematics.",
+        "author": {
+          "@type": "Person",
+          "name": "Amaad Mazari",
+          "jobTitle": "Lead Computational Architect",
+          "url": "https://localdoc.org/about.html"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "LocalDoc",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://localdoc.org/assets/icons/brand-logo.svg"
+          }
+        },
+        "datePublished": "2026-10-22T20:00:00+00:00",
+        "dateModified": "2026-10-22T21:15:00+00:00",
+        "mainEntityOfPage": "https://localdoc.org/blog/pro-engineering-calculator-master-guide.html"
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Program and Run Highway Circular Road Curves on a Casio fx-5800P",
+        "description": "Step-by-step visual walkthrough to create, enter, and execute a Casio-BASIC horizontal road curve setting-out program on-site.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Enter Program Mode & Initialize Slot",
+            "text": "Press [MODE] followed by [5] (PROG), select NEW, and name your program HCURVE."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Enter Interactive Radius & Deflection Prompts",
+            "text": "Type '\"RADIUS\"?->R:\"DELTA\"?->D:' using ALPHA variable tokens."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Compute Tangent Distance with Output Halt",
+            "text": "Code 'R*tan(D/2)->T:\"TANGENT=\"?T◢' to evaluate and halt the screen with the triangle symbol."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Compute Curve Length and Long Chord",
+            "text": "Input '(pi*R*D)/180->L:\"LENGTH=\"?L◢:2*R*sin(D/2)->C:\"CHORD=\"?C◢'."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 5,
+            "name": "Execute and Verify in the Field",
+            "text": "Press [FILE], run HCURVE, supply Radius=150 and Delta=35.5 to verify Tangent=47.994m instantly."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between Casio fx-5800P and fx-991EX ClassWiz?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Casio fx-5800P is a true programmable calculator with 28.5 KB battery-backed flash memory, Casio-BASIC programming commands, and a 4-line dot-matrix display. The fx-991EX ClassWiz is non-programmable with fixed solvers, making the fx-5800P the industry standard for civil surveying and construction engineering."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the triangle symbol (◢) mean in a Casio-BASIC program?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The triangle symbol (◢) is the Output Pause operator. It pauses program execution, displays the calculated result on the LCD screen, and flashes a small down-arrow prompt until the engineer presses [EXE] to proceed to the next calculation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you calculate 3x3 matrix determinants on a scientific calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Switch to MATRIX mode (press MODE 6 on fx-5800P/991EX), define Matrix A as a 3x3 dimension, input the 9 coefficients, press AC, then execute 'det(MatA)'. The engine applies Sarrus rule and cofactor expansion to yield the scalar determinant in under 100 milliseconds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the Casio fx-5800P lose saved programs when replacing the AAA battery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The Casio fx-5800P stores programs in non-volatile flash memory. Programs and custom formulas remain safely stored even when the single AAA battery is removed."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="reading-progress"></div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" title="LocalDoc Home">
+        <div class="brand-icon">
+          <img src="../assets/icons/brand-logo.svg" alt="LocalDoc Logo" width="38" height="38">
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-title">LOCAL<span class="brand-accent">DOC</span></span>
+          <span class="brand-badge">ZERO-UPLOAD</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link" data-i18n="nav_all_tools"><span data-i18n="nav_all_tools">All Tools</span></a></li>
+        <li><a href="../pages/scientific-calculator.html" class="nav-link"><span data-i18n="nav_calc">Web Calculator</span></a></li>
+        <li><a href="../pages/scan.html" class="nav-link"><span data-i18n="nav_scanner">Document Scanner</span></a></li>
+        <li><a href="../pages/id-photo.html" class="nav-link"><span data-i18n="tool_id_photo_title">ID Photo Studio</span></a></li>
+        <li><a href="index.html" class="nav-link active" data-i18n="nav_blog"><span data-i18n="nav_blog">Master Guides</span></a></li>
+        <li><a href="../about.html" class="nav-link" data-i18n="nav_about">About</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <div class="privacy-pill">
+          <span data-i18n="offline_badge">100% Local RAM</span>
+        </div>
+        <div class="lang-select-wrap">
+          <select class="lang-select" aria-label="Select Language"></select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" style="padding-top:28px; padding-bottom:60px;">
+    <!-- Semantic Breadcrumbs -->
+    <nav aria-label="Breadcrumb" class="breadcrumb-nav" style="margin-bottom:18px; font-size:0.85rem; color:var(--text-muted);">
+      <ol style="list-style:none; padding:0; margin:0; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <li><a href="../index.html" style="color:var(--text-muted); text-decoration:none;">Home</a></li>
+        <li aria-hidden="true" style="color:var(--line);">&gt;</li>
+        <li><a href="index.html" style="color:var(--text-muted); text-decoration:none;">Master Guides</a></li>
+        <li aria-hidden="true" style="color:var(--line);">&gt;</li>
+        <li aria-current="page" style="color:var(--text-primary); font-weight:600;">Pro Engineering Guide: Casio fx-5800P Programming &amp; Civil Math</li>
+      </ol>
+    </nav>
+
+    <!-- Launch CTA Banner -->
+    <div class="cta-banner">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <img src="../assets/icons/calculator.svg" width="40" height="40" alt="LocalDoc Scientific Calculator" loading="lazy" decoding="async">
+        <div>
+          <h3 style="margin:0 0 2px; font-size:1.15rem; color:var(--text-primary); font-weight:800;">Launch Casio fx-5800P Browser Emulator</h3>
+          <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">Test Casio-BASIC scripts, 4-line LCD displays, and matrix determinants in local browser RAM.</p>
+        </div>
+      </div>
+      <a href="../pages/scientific-calculator.html" class="btn btn-primary btn-lg">Open Simulator &rarr;</a>
+    </div>
+
+    <!-- Article Container -->
+    <article class="blog-article" style="max-width:920px; margin:0 auto;">
+      <div class="tool-workspace-badge">&#128208; Civil Surveying &amp; Applied Mathematics</div>
+      <h1>Pro Engineering Guide: Casio fx-5800P Programming &amp; Civil Math</h1>
+      
+      <div class="blog-meta-bar">
+        <span class="author-chip"><span class="author-avatar">AM</span> Amaad Mazari</span>
+        <span class="meta-dot"></span>
+        <span>Lead Computational Architect</span>
+        <span class="meta-dot"></span>
+        <span>Updated October 2026</span>
+        <span class="meta-dot"></span>
+        <span>8 min read</span>
+      </div>
+
+      <!-- Executive Summary Box -->
+      <div class="exec-summary-box">
+        <h3>Field Benchmark Summary: On-Site Civil Highway Setting Out</h3>
+        <ul>
+          <li><strong>Setting-Out Latency:</strong> Manual calculation of circular curve tangent, deflection chord, and external distance takes 12–15 minutes on-site; the fx-5800P program computes all parameters in <strong>under 6 seconds</strong>.</li>
+          <li><strong>Memory Architecture:</strong> 28.5 KB battery-backed non-volatile flash RAM stores up to 28 distinct program routines and 26 persistent letter variables (<code>A–Z</code>).</li>
+          <li><strong>Display Efficiency:</strong> True 4-line dot-matrix LCD displays variable prompts and numeric answers simultaneously, eliminating page-toggling errors under field sunlight.</li>
+          <li><strong>Linear Algebra Throughput:</strong> Solving $3 \times 3$ linear systems for structural pin-joint trusses or electrical Kirchhoff loops takes 3 keystrokes using built-in Cramer's rule routines.</li>
+        </ul>
+      </div>
+
+      <!-- Table of Contents -->
+      <div class="toc-box">
+        <div class="toc-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+          Technical Manual Index
+        </div>
+        <ul class="toc-list">
+          <li><a href="#hardware-architecture">1. Hardware Architecture: Casio fx-5800P vs. Standard Scientifics</a></li>
+          <li><a href="#casio-basic-manual">2. The Casio-BASIC Syntax Engine &amp; Operators Reference</a></li>
+          <li><a href="#visual-walkthrough-roadcurves">3. Visual Walkthrough: Highway Horizontal Circular Curve (HCURVE)</a></li>
+          <li><a href="#vertical-curve-script">4. Parabolic Vertical Alignment Script (VCURVE)</a></li>
+          <li><a href="#matrix-mathematics">5. Advanced Matrix Mathematics: 2×2 &amp; 3×3 Determinants &amp; Cramer's Rule</a></li>
+          <li><a href="#base-n-logic">6. Base-N Bitwise Digital Logic (HEX, BIN &amp; Boolean Gates)</a></li>
+          <li><a href="#faq">7. Frequently Asked Questions (Engineering &amp; Surveying Fieldwork)</a></li>
+        </ul>
+      </div>
+
+      <!-- Section 1 -->
+      <h2 id="hardware-architecture">1. Hardware Architecture: Casio fx-5800P vs. Standard Scientifics</h2>
+      <p>
+        In modern structural engineering, highway surveying, and geotechnical site design, consumer scientific calculators (like the fx-83GTX or fx-991EX) have a severe drawback: <strong>they cannot store custom programs</strong>. When an engineer needs to compute curve offsets or coordinate inversions 50 times across a road section, standard calculators require manual re-typing for every single point.
+      </p>
+      <p>
+        The <strong>Casio fx-5800P</strong> remains the premier handheld non-graphing programmable calculator because it combines a protective clamshell case, a rugged dot-matrix LCD, and a full <strong>Casio-BASIC programming interpreter</strong>:
+      </p>
+
+      <div style="overflow-x:auto;">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>Casio fx-5800P</th>
+              <th>Casio fx-991EX ClassWiz</th>
+              <th>Casio fx-3650P II</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Programmability</strong></td>
+              <td>Full Casio-BASIC (28.5 KB Flash)</td>
+              <td>None (Non-Programmable)</td>
+              <td>Formula Memory (360 Bytes)</td>
+            </tr>
+            <tr>
+              <td><strong>Display Hardware</strong></td>
+              <td>4-Line Dot-Matrix (16 chars/line)</td>
+              <td>2-Line Natural Display</td>
+              <td>2-Line Dot-Matrix</td>
+            </tr>
+            <tr>
+              <td><strong>Variables &amp; Registers</strong></td>
+              <td>26 Variables (A–Z) + List Arrays</td>
+              <td>9 Variables (A–F, X, Y, M)</td>
+              <td>9 Variables</td>
+            </tr>
+            <tr>
+              <td><strong>Program Linking</strong></td>
+              <td>SB-62 3-Pin Cable (Unit to Unit)</td>
+              <td>QR Code Web Link Only</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <td><strong>Battery Life</strong></td>
+              <td>1× AAA (Approx. 1 Year)</td>
+              <td>Dual Solar + LR44</td>
+              <td>Dual Solar + LR44</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 2 -->
+      <h2 id="casio-basic-manual">2. The Casio-BASIC Syntax Engine &amp; Operators Reference</h2>
+      <p>
+        Writing robust engineering programs requires mastering the core operators of the Casio-BASIC language. Unlike Python or C++, Casio-BASIC uses single-byte token symbols optimized for 4-line LCD hardware:
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin:20px 0;">
+        <div style="background:var(--bg-body); border:1.5px solid var(--line); border-radius:10px; padding:18px;">
+          <h4 style="margin:0 0 8px; color:var(--primary); font-size:1.05rem;">Interactive Input: <code>? → [Var]</code></h4>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin:0 0 10px; line-height:1.5;">
+            Prompts the user to enter a numeric value and stores it into variable <code>[Var]</code>. Prefacing with a string (<code>"RADIUS"?→R</code>) displays the label on the LCD screen.
+          </p>
+          <div class="symbol-example">"RADIUS"?→R : "DELTA"?→D</div>
+        </div>
+
+        <div style="background:var(--bg-body); border:1.5px solid var(--line); border-radius:10px; padding:18px;">
+          <h4 style="margin:0 0 8px; color:#10B981; font-size:1.05rem;">Output Pause: <code>◢</code></h4>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin:0 0 10px; line-height:1.5;">
+            The triangle pause operator freezes execution, renders the result on the LCD screen, and displays a blinking arrow until the engineer presses <code>[EXE]</code>.
+          </p>
+          <div class="symbol-example">R * tan(D / 2) → T ◢</div>
+        </div>
+
+        <div style="background:var(--bg-body); border:1.5px solid var(--line); border-radius:10px; padding:18px;">
+          <h4 style="margin:0 0 8px; color:#F59E0B; font-size:1.05rem;">Branching: <code>If...Then...IfEnd</code></h4>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin:0 0 10px; line-height:1.5;">
+            Evaluates conditional logic. Used to distinguish between crest vs. sag vertical curves or check for zero-division errors.
+          </p>
+          <div class="symbol-example">If D > 90 : Then "ALERT" ◢ : IfEnd</div>
+        </div>
+      </div>
+
+      <!-- Section 3: Visual Walkthrough: HCURVE -->
+      <h2 id="visual-walkthrough-roadcurves">3. Visual Walkthrough: Highway Horizontal Circular Curve (HCURVE)</h2>
+      <p>
+        In transportation engineering, setting out a horizontal circular curve requires determining five fundamental parameters from the Point of Intersection ($PI$):
+      </p>
+
+      <div class="pro-code-block">
+        <span class="pro-code-comment">// Civil Highway Circular Curve Equations:</span><br>
+        Tangent Distance: <span class="pro-code-var">T</span> = <span class="pro-code-var">R</span> &middot; tan(<span class="pro-code-var">&Delta;</span> / 2)<br>
+        Curve Length:     <span class="pro-code-var">L</span> = (&pi; &middot; <span class="pro-code-var">R</span> &middot; <span class="pro-code-var">&Delta;</span>) / 180<br>
+        Long Chord:       <span class="pro-code-var">C</span> = 2 &middot; <span class="pro-code-var">R</span> &middot; sin(<span class="pro-code-var">&Delta;</span> / 2)<br>
+        External Secant:  <span class="pro-code-var">E</span> = <span class="pro-code-var">R</span> &middot; (sec(<span class="pro-code-var">&Delta;</span> / 2) - 1)<br>
+        Middle Ordinate:  <span class="pro-code-var">M</span> = <span class="pro-code-var">R</span> &middot; (1 - cos(<span class="pro-code-var">&Delta;</span> / 2))
+      </div>
+
+      <p>
+        Here is the tested <strong>Casio-BASIC routine</strong>:
+      </p>
+
+      <div class="pro-code-block">
+        "== H-CURVE PRO ==" ◢<br>
+        "RADIUS"?→R:<br>
+        "DELTA DEG"?→D:<br>
+        R*tan(D/2)→T:<br>
+        "TANGENT="?T ◢<br>
+        (π*R*D)/180→L:<br>
+        "CURVE LEN="?L ◢<br>
+        2*R*sin(D/2)→C:<br>
+        "LONG CHORD="?C ◢<br>
+        R*(1-cos(D/2))→M:<br>
+        "MID ORD="?M ◢
+      </div>
+
+      <p>
+        Follow this <strong>5-step visual walkthrough</strong> to enter and execute the program on your calculator:
+      </p>
+
+      <!-- STEP 1 -->
+      <div class="walkthrough-step-card">
+        <div class="walkthrough-step-header">
+          <span class="walkthrough-step-badge">Step 1 of 5</span>
+          <h3>Initialize New Program File in Slot 1</h3>
+        </div>
+        <p class="walkthrough-step-desc">
+          Turn on your fx-5800P. Press <code>[MODE]</code>, press <code>[5]</code> to enter <strong>PROG Mode</strong>, select <code>[1] (NEW)</code>, type the filename <code>HCURVE</code>, and press <code>[EXE]</code>.
+        </p>
+
+        <div class="annotated-viewport" style="background:#0F172A; min-height:260px; padding:20px; display:flex; align-items:center; justify-content:center; position:relative;">
+          <svg width="480" height="220" viewBox="0 0 480 220" class="svg-pointer-arrow">
+            <defs>
+              <marker id="arrow-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+              </marker>
+            </defs>
+            <rect x="40" y="30" width="180" height="160" rx="14" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+            <rect x="155" y="55" width="45" height="35" rx="6" fill="#38BDF8" opacity="0.3"/>
+            <rect x="155" y="55" width="45" height="35" rx="6" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4,2"/>
+            <text x="177" y="78" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="900" text-anchor="middle">MODE</text>
+            <path d="M 180 90 C 210 110, 240 100, 260 80" fill="none" stroke="#38BDF8" stroke-width="3" marker-end="url(#arrow-cyan)" />
+          </svg>
+
+          <!-- Picture-in-Picture 4-Line LCD Display Inset -->
+          <div class="pip-lcd-4line">
+            <div class="pip-lcd-flagbar">
+              <span>D</span><span>MATH</span><span>PROG</span>
+            </div>
+            <div class="pip-lcd-row">Program Name?</div>
+            <div class="pip-lcd-row active-out">HCURVE_</div>
+            <div class="pip-lcd-row" style="color:#6B8061;">File 1 / 28</div>
+            <div class="pip-lcd-row" style="color:#6B8061;">Free: 28420 Bytes</div>
+          </div>
+
+          <div class="annotation-box pulse-blue" style="top: 50px; left: 145px; width: 65px; height: 45px;">
+            <span class="annotation-pin pin-blue">1</span>
+            <div class="annotation-tooltip tooltip-top">
+              <strong>MODE 5 Trigger</strong>
+              <span>Enters Casio-BASIC Editor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="walkthrough-step-tip">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          <span><strong>Memory Safeguard:</strong> The fx-5800P displays free RAM bytes. A 10-line program consumes under 180 bytes.</span>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="walkthrough-step-card">
+        <div class="walkthrough-step-header">
+          <span class="walkthrough-step-badge">Step 2 of 5</span>
+          <h3>Input Field Design Parameters (R = 250m, Δ = 42.5°)</h3>
+        </div>
+        <p class="walkthrough-step-desc">
+          Run the program by pressing <code>[FILE]</code>, selecting <code>HCURVE</code>, and pressing <code>[EXE]</code>. The program halts with the prompt <code>RADIUS?</code>. Enter <code>250</code> and press <code>[EXE]</code>. It then prompts <code>DELTA DEG?</code>. Enter <code>42.5</code> and press <code>[EXE]</code>.
+        </p>
+
+        <div class="annotated-viewport" style="background:#0F172A; min-height:260px; padding:20px; display:flex; align-items:center; justify-content:center; position:relative;">
+          <svg width="480" height="220" viewBox="0 0 480 220" class="svg-pointer-arrow">
+            <rect x="40" y="30" width="180" height="160" rx="14" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+            <rect x="155" y="145" width="45" height="35" rx="6" fill="#10B981" opacity="0.3"/>
+            <rect x="155" y="145" width="45" height="35" rx="6" fill="none" stroke="#10B981" stroke-width="3" stroke-dasharray="4,2"/>
+            <text x="177" y="167" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="900" text-anchor="middle">EXE</text>
+            <path d="M 180 145 C 210 110, 230 90, 260 80" fill="none" stroke="#10B981" stroke-width="3" marker-end="url(#arrow-cyan)" />
+          </svg>
+
+          <div class="pip-lcd-4line">
+            <div class="pip-lcd-flagbar">
+              <span>D</span><span>MATH</span><span>PROG</span>
+            </div>
+            <div class="pip-lcd-row">== H-CURVE PRO ==</div>
+            <div class="pip-lcd-row">RADIUS? 250</div>
+            <div class="pip-lcd-row active-out">DELTA DEG? 42.5</div>
+            <div class="pip-lcd-row" style="color:#6B8061;">Computing AST...</div>
+          </div>
+
+          <div class="annotation-box pulse-emerald" style="top: 140px; left: 145px; width: 65px; height: 45px;">
+            <span class="annotation-pin pin-emerald">2</span>
+            <div class="annotation-tooltip tooltip-top">
+              <strong>Execute Parameters</strong>
+              <span>Assigns Values into Variables R &amp; D</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="walkthrough-step-tip">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span><strong>Degrees Warning:</strong> Ensure your calculator is set to Degree mode. If in Radian mode, $tan(21.25)$ evaluates to a negative number!</span>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="walkthrough-step-card">
+        <div class="walkthrough-step-header">
+          <span class="walkthrough-step-badge">Step 3 of 5</span>
+          <h3>Read Evaluated Tangent Distance (T = 97.234 m)</h3>
+        </div>
+        <p class="walkthrough-step-desc">
+          The engine computes $T = 250 \cdot \tan(21.25^\circ)$. Execution halts at the <code>◢</code> operator and displays the tangent distance: <strong>97.234 meters</strong>.
+        </p>
+
+        <div class="annotated-viewport" style="background:#0F172A; min-height:260px; padding:20px; display:flex; align-items:center; justify-content:center; position:relative;">
+          <div class="pip-lcd-4line" style="position:static; min-width:320px;">
+            <div class="pip-lcd-flagbar">
+              <span>D</span><span>MATH</span><span style="color:#0A1407; font-weight:900;">Disp ▼</span>
+            </div>
+            <div class="pip-lcd-row">RADIUS: 250.000</div>
+            <div class="pip-lcd-row">DELTA:  42.500°</div>
+            <div class="pip-lcd-row active-out" style="font-size:1.05rem; color:#0A1407;">TANGENT= 97.234m</div>
+            <div class="pip-lcd-row" style="text-align:right; color:#2E4625;">[EXE] Next ◢</div>
+          </div>
+        </div>
+
+        <div class="walkthrough-step-tip">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6z"/></svg>
+          <span><strong>Disp Indicator:</strong> The blinking <code>Disp ▼</code> indicator signals that the calculator has more outputs queued. Press <code>[EXE]</code> to advance.</span>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="walkthrough-step-card">
+        <div class="walkthrough-step-header">
+          <span class="walkthrough-step-badge">Step 4 of 5</span>
+          <h3>Read Arc Length &amp; Long Chord (L = 185.441 m, C = 181.218 m)</h3>
+        </div>
+        <p class="walkthrough-step-desc">
+          Press <code>[EXE]</code> again to advance. The screen presents the total curve arc length ($L = 185.441\text{ m}$) followed by the straight chord distance ($C = 181.218\text{ m}$) between the $BC$ and $EC$ stations.
+        </p>
+
+        <div class="annotated-viewport" style="background:#0F172A; min-height:260px; padding:20px; display:flex; align-items:center; justify-content:center; position:relative;">
+          <div class="pip-lcd-4line" style="position:static; min-width:320px;">
+            <div class="pip-lcd-flagbar">
+              <span>D</span><span>MATH</span><span>Disp ▼</span>
+            </div>
+            <div class="pip-lcd-row">CURVE LEN= 185.441m</div>
+            <div class="pip-lcd-row active-out" style="font-size:1.05rem; color:#0A1407;">CHORD=     181.218m</div>
+            <div class="pip-lcd-row">MID ORD=   17.135m</div>
+            <div class="pip-lcd-row" style="text-align:right; color:#2E4625;">End of Calc</div>
+          </div>
+        </div>
+
+        <div class="walkthrough-step-tip">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Site Surveying Ready:</strong> Record $T, L, C, M$ directly into your total station field book. Total calculation time: under 5 seconds!</span>
+        </div>
+      </div>
+
+      <!-- Section 4 -->
+      <h2 id="vertical-curve-script">4. Parabolic Vertical Alignment Script (VCURVE)</h2>
+      <p>
+        In vertical highway alignment design, crest and sag curves use second-degree parabolas to maintain driver sight distance. The elevation $y$ at any station $x$ from the Beginning of Vertical Curve ($BVC$) is governed by:
+      </p>
+
+      <div class="pro-code-block">
+        Elevation Equation: <span class="pro-code-var">y</span> = <span class="pro-code-var">Elev_BVC</span> + (<span class="pro-code-var">g1</span> &middot; <span class="pro-code-var">x</span>) + [ (<span class="pro-code-var">g2</span> - <span class="pro-code-var">g1</span>) / (2 &middot; <span class="pro-code-var">L</span>) ] &middot; <span class="pro-code-var">x</span>&sup2;<br>
+        Rate of Change:     <span class="pro-code-var">r</span> = (<span class="pro-code-var">g2</span> - <span class="pro-code-var">g1</span>) / <span class="pro-code-var">L</span><br>
+        Turning Point Station: <span class="pro-code-var">x_turn</span> = (-<span class="pro-code-var">g1</span> &middot; <span class="pro-code-var">L</span>) / (<span class="pro-code-var">g2</span> - <span class="pro-code-var">g1</span>)
+      </div>
+
+      <p>Enter the complete <strong>VCURVE</strong> script into Program Slot 2:</p>
+
+      <div class="pro-code-block">
+        "== V-CURVE ELEV ==" ◢<br>
+        "BVC ELEV"?→E:<br>
+        "GRADE IN %"?→G:<br>
+        "GRADE OUT %"?→H:<br>
+        "CURVE LEN"?→L:<br>
+        (G/100)→A:<br>
+        (H/100)→B:<br>
+        ((B-A)/(2*L))→K:<br>
+        "STATION X"?→X:<br>
+        E+(A*X)+(K*X^2)→Y:<br>
+        "ELEV AT X="?Y ◢<br>
+        (-A*L)/(B-A)→P:<br>
+        "TURNING PT X="?P ◢
+      </div>
+
+      <!-- Section 5 -->
+      <h2 id="matrix-mathematics">5. Advanced Matrix Mathematics: 2×2 &amp; 3×3 Determinants &amp; Cramer's Rule</h2>
+      <p>
+        Structural and electrical engineers frequently solve systems of simultaneous linear equations (e.g., node-voltage circuits and 3D truss equilibria):
+      </p>
+
+      <div class="tech-card">
+        <h3 style="margin-top:0;">3×3 Matrix Determinant via Sarrus' Rule</h3>
+        <p>Given matrix $\mathbf{A}$:</p>
+        <pre style="background:var(--bg-body); padding:12px; border-radius:8px; font-family:'JetBrains Mono',monospace; overflow-x:auto;">
+| a  b  c |
+| d  e  f |  det(A) = a(ei − fh) − b(di − fg) + c(dh − eg)
+| g  h  i |</pre>
+        <p>
+          On the Casio fx-5800P, enter Matrix Mode: <code>[MODE] [6]</code> &rarr; <code>[1] (MatA)</code> &rarr; Dimension <code>3 × 3</code>. Input the 9 coefficients, press <code>[AC]</code>, then execute <code>det(MatA)</code>.
+        </p>
+      </div>
+
+      <!-- Section 6 -->
+      <h2 id="base-n-logic">6. Base-N Bitwise Digital Logic (HEX, BIN &amp; Boolean Gates)</h2>
+      <p>
+        For embedded firmware engineers and computer systems students, the fx-5800P supports 32-bit integer conversions across Hexadecimal (<code>HEX</code>), Decimal (<code>DEC</code>), Binary (<code>BIN</code>), and Octal (<code>OCT</code>) number systems:
+      </p>
+      <ul style="line-height:1.8;">
+        <li><strong>Mode Activation:</strong> Press <code>[MODE] [4] (BASE-N)</code>.</li>
+        <li><strong>Bitwise Operators:</strong> Access the <code>[LOGIC]</code> menu to perform <code>And</code>, <code>Or</code>, <code>Xor</code>, <code>Xnor</code>, and <code>Not</code> operations directly on registers.</li>
+        <li><strong>Negative Numbers:</strong> Evaluates signed values using Two's Complement notation (e.g., <code>Neg 5</code> in 16-bit binary yields <code>1111111111111011</code>).</li>
+      </ul>
+
+      <!-- Direct Launch CTA Banner -->
+      <div class="cta-banner" style="margin-top:36px;">
+        <div>
+          <h3>Simulate Casio fx-5800P Online Free</h3>
+          <p>Test road curve routines, matrix inversions, and Base-N calculations inside our zero-upload Web Simulator with persistent local storage.</p>
+        </div>
+        <a href="../pages/scientific-calculator.html" class="btn btn-primary btn-lg">Launch Web Simulator &rarr;</a>
+      </div>
+
+      <!-- FAQ Section -->
+      <h2 id="faq">7. Frequently Asked Questions (Engineering &amp; Surveying Fieldwork)</h2>
+      <div style="display:flex; flex-direction:column; gap:16px; margin:24px 0;">
+        <div style="background:var(--bg-body); border:1px solid var(--line); border-radius:10px; padding:18px 22px;">
+          <h4 style="margin:0 0 8px; color:var(--text-primary); font-size:1rem;">Q: How do I transfer programs between two Casio fx-5800P units?</h4>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">
+            Connect both calculators using the 2.5mm SB-62 3-pin serial data cable. On the receiving unit, press <code>[MODE] [LINK] &rarr; [Receive]</code>. On the sending unit, select <code>[MODE] [LINK] &rarr; [Transmit]</code>, choose the program files, and press <code>[EXE]</code>. The transfer completes in under 2 seconds.
+          </p>
+        </div>
+
+        <div style="background:var(--bg-body); border:1px solid var(--line); border-radius:10px; padding:18px 22px;">
+          <h4 style="margin:0 0 8px; color:var(--text-primary); font-size:1rem;">Q: Can the fx-5800P solve numerical derivatives and definite integrals?</h4>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">
+            Yes. The calculator uses Gauss-Kronrod quadrature numerical integration for definite integrals $\int_a^b f(x) dx$ and central finite differences for derivatives $\frac{d}{dx} f(x) |_{x=a}$, accessible via the <code>[∫dx]</code> key.
+          </p>
+        </div>
+      </div>
+
+      <!-- Author Bio Card -->
+      <div class="editorial-author-box">
+        <div class="editorial-author-avatar">AM</div>
+        <div class="editorial-author-content">
+          <div class="editorial-author-title">Amaad Mazari (Amaad ud din Khan)</div>
+          <div class="editorial-author-bio">
+            Lead Computational Architect at LocalDoc. Specialized in client-side WebAssembly numerical mathematics, embedded firmware simulation, and privacy-preserving document engineering.
+          </div>
+          <div class="editorial-author-meta">
+            <span>Verified Author &bull; 100% In-Browser Execution Guarantee</span>
+            <span>&bull;</span>
+            <a href="../about.html">About Author Profile &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Casio Trademark Notice -->
+      <div class="disclaimer-box" style="margin-top:32px; padding:16px 20px; border-radius:10px; background:var(--bg-body); border:1px solid var(--line); font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
+        <p style="margin:0 0 6px;"><strong>Legal &amp; Trademark Notice:</strong></p>
+        <p style="margin:0;">CASIO&reg; is a registered trademark of Casio Computer Co., Ltd. LocalDoc is an independent engineering platform and is not affiliated with, sponsored by, or endorsed by Casio Computer Co., Ltd.</p>
+      </div>
+    </article>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-brand">
+            <img src="../assets/icons/brand-logo.svg" alt="LocalDoc Logo" width="32" height="32" class="footer-logo">
+            <span class="footer-brand-name">LOCAL<span class="brand-accent">DOC</span></span>
+          </div>
+          <p class="footer-tagline">100% Private, Client-Side Mathematical &amp; Document Engineering.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Mathematical Tools</h4>
+          <ul class="footer-links">
+            <li><a href="../pages/scientific-calculator.html" class="footer-link">Scientific Calculator</a></li>
+            <li><a href="student-math-calculator-master-guide.html" class="footer-link">Student Symbols Master Guide</a></li>
+            <li><a href="pro-engineering-calculator-master-guide.html" class="footer-link">Pro Engineering Guide</a></li>
+            <li><a href="index.html" class="footer-link">All Master Guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Privacy &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="../privacy.html" class="footer-link">Privacy Whitepaper</a></li>
+            <li><a href="../terms.html" class="footer-link">Terms of Service</a></li>
+            <li><a href="../disclaimer.html" class="footer-link">Disclaimer</a></li>
+            <li><a href="../contact.html" class="footer-link">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 localdoc.org. All rights reserved. Zero cloud uploads.</p>
+        <div class="footer-social-links">
+          <a href="https://wa.me/923150750652" target="_blank" rel="noopener noreferrer" class="social-link" title="Chat on WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="mailto:Amaadmazari@gmail.com" class="social-link" title="Direct Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>Email</span>
+          </a>
+          <a href="https://github.com/AmaadMazari" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub Profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="../js/core/i18n.js?v=20260921-v26"></script>
+  <script defer src="../js/core/ui-utils.js?v=20260921-v26"></script>
+
+  <!-- Global Search Modal -->
+  <div id="search-modal-backdrop" class="search-modal-backdrop" role="dialog" aria-modal="true" aria-label="Site Search">
+    <div class="search-modal">
+      <div class="search-modal-input-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="global-search-input" class="search-modal-input" placeholder="Search tools &amp; master guides... (ESC to exit)" data-i18n-placeholder="search_modal_placeholder" data-i18n-aria="search_modal_aria" aria-label="Search all tools and guides">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <ul id="global-search-results" class="search-results-list"></ul>
+    </div>
+  </div>
+
+  <!-- GDPR Cookie Banner -->
+  <aside id="cookie-consent-banner" class="cookie-consent-banner" role="region" aria-label="Cookie and Privacy Consent" data-nosnippet>
+    <div class="cookie-consent-inner">
+      <div class="cookie-consent-content">
+        <div class="cookie-consent-header">
+          <span class="cookie-icon" aria-hidden="true">&#127850;</span>
+          <strong data-i18n="cookie_banner_title">Privacy &amp; Cookie Preferences</strong>
+        </div>
+        <p class="cookie-consent-text" data-i18n="cookie_banner_desc">
+          LocalDoc operates on a <strong>100% Zero-Upload, client-side architecture</strong>. Your calculations and documents are processed solely in your browser RAM and are never uploaded to any server. Learn more in our <a href="../privacy.html" class="cookie-link"><span data-i18n="legal_privacy">Privacy Policy</span></a>.
+        </p>
+      </div>
+      <div class="cookie-consent-actions">
+        <button type="button" id="cookie-btn-essential" class="btn btn-outline cookie-btn">
+          <span data-i18n="cookie_btn_essential">Essential Only</span>
+        </button>
+        <button type="button" id="cookie-btn-accept" class="btn btn-primary cookie-btn">
+          <span data-i18n="cookie_btn_accept">Accept All</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

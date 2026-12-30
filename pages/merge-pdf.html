@@ -1,19 +1,26 @@
 ﻿<!DOCTYPE html>
 <html lang="en" dir="ltr" data-theme="light">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKJ5FEYGWJ"></script>
+    <!-- Google tag (gtag.js) with Google Consent Mode v2 -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    var _c = 'denied';
+    try { if (localStorage.getItem('localdoc_cookie_consent') === 'accepted') _c = 'granted'; } catch(e){}
+    gtag('consent', 'default', {
+      'analytics_storage': _c,
+      'ad_storage': _c,
+      'ad_user_data': _c,
+      'ad_personalization': _c
+    });
     gtag('js', new Date());
-
     gtag('config', 'G-TKJ5FEYGWJ');
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKJ5FEYGWJ"></script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merge PDF Online (100% Private, Reorder & Combine Unlimited Files) | LocalDoc</title>
-  <meta name="description" content="Combine multiple PDF documents into a single file with custom page reordering. 100% in-browser WebAssembly processing. No file size caps, no sign-ups.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Merge PDF Files Free Online - Combine PDFs Instantly | LocalDoc</title>
+  <meta name="description" content="Combine multiple PDF files into one document online for free. Drag to reorder pages, merge unlimited files. 100% private in browser RAM with zero uploads.">
   <link rel="canonical" href="https://localdoc.org/pages/merge-pdf.html">
   <link rel="manifest" href="../manifest.json">
   <meta name="theme-color" content="#0284C7">
@@ -21,143 +28,283 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Merge PDF Files Online — 100% Zero-Upload | LocalDoc">
-  <meta property="og:description" content="Combine multiple PDF documents with custom ordering in browser RAM. 100% private.">
+  <meta property="og:title" content="Merge PDF Files Free Online - Combine PDFs Instantly | LocalDoc">
+  <meta property="og:description" content="Combine multiple PDF files into one document online for free. Drag to reorder pages, merge unlimited files. 100% private in browser RAM with zero uploads.">
   <meta property="og:url" content="https://localdoc.org/pages/merge-pdf.html">
-  <meta property="og:image" content="../assets/icons/merge-pdf.svg">
+  <meta property="og:image" content="https://localdoc.org/assets/images/og/og-pdf-merge.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Merge PDF Files Free Online - Combine PDFs Instantly | LocalDoc">
+  <meta name="twitter:description" content="Combine multiple PDF files into one document online for free. Drag to reorder pages, merge unlimited files. 100% private in browser RAM with zero uploads.">
+  <meta name="twitter:image" content="https://localdoc.org/assets/images/og/og-pdf-merge.webp">
+
 
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 
-  <link rel="stylesheet" href="../css/main.css">
-  <link rel="stylesheet" href="../css/rtl.css">
+  <link rel="stylesheet" href="../css/main.css?v=20260921-v26">
+  <link rel="stylesheet" href="../css/rtl.css?v=20260921-v26">
+
+  <style>
+    .merge-queue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    @media (max-width: 600px) {
+      .merge-queue-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 10px;
+      }
+    }
+    .merge-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md, 10px);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: all 0.2s ease;
+      cursor: grab;
+      user-select: none;
+    }
+    .merge-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+    .merge-card.is-locked {
+      border: 2px solid var(--danger, #EF4444) !important;
+      background: rgba(239, 68, 68, 0.04);
+    }
+    .merge-card.is-corrupt {
+      border: 2px solid #F59E0B !important;
+      background: rgba(245, 158, 11, 0.04);
+    }
+    .merge-card.is-dragging {
+      opacity: 0.4;
+      border: 2px dashed var(--primary);
+      cursor: grabbing;
+    }
+    .merge-card.is-drag-over {
+      border-color: var(--primary);
+      background: var(--primary-subtle, rgba(2, 132, 199, 0.1));
+      transform: scale(1.02);
+    }
+    .merge-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--bg-body, #F8FAFC);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm, 6px);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.04);
+    }
+    .merge-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+      display: none;
+    }
+    .merge-thumb-skeleton {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      padding: 8px;
+      text-align: center;
+    }
+    .merge-card-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .merge-card-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .merge-card-remove {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      line-height: 1;
+      transition: all 0.15s ease;
+    }
+    .merge-card-remove:hover {
+      color: var(--danger, #EF4444);
+      background: rgba(239, 68, 68, 0.1);
+    }
+    .merge-card-info {
+      width: 100%;
+      margin-top: 8px;
+      text-align: left;
+    }
+    .merge-card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 3px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .merge-card-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .merge-card-arrows {
+      display: flex;
+      gap: 4px;
+      margin-top: 8px;
+      width: 100%;
+    }
+    .merge-card-arrows button {
+      flex: 1;
+      padding: 4px 0;
+      font-size: 0.72rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://localdoc.org/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Tools",
-            "item": "https://localdoc.org/#tools-grid"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Merge PDF",
-            "item": "https://localdoc.org/pages/merge-pdf.html"
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://localdoc.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tools",
+          "item": "https://localdoc.org/#tools-grid"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Merge PDF",
+          "item": "https://localdoc.org/pages/merge-pdf.html"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "LocalDoc Merge PDF",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       },
-      {
-        "@type": "SoftwareApplication",
-        "name": "LocalDoc Merge PDF",
-        "applicationCategory": "ProductivityApplication",
-        "operatingSystem": "All",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Zero-upload client-side PDF merger with drag-and-drop reordering and instant in-memory combining."
-      },
-      {
-        "@type": "HowTo",
-        "name": "How to Merge Multiple PDF Files into One Document Online",
-        "description": "Step-by-step guide to combining PDF files securely in your browser RAM without uploading documents to external servers.",
-        "step": [
-          {
-            "@type": "HowToStep",
-            "position": 1,
-            "name": "Upload PDF Files",
-            "text": "Select or drag and drop two or more PDF files into the workspace. All files are loaded directly into browser memory."
-          },
-          {
-            "@type": "HowToStep",
-            "position": 2,
-            "name": "Reorder Pages and Documents",
-            "text": "Use the Move Up and Move Down buttons or drag cards to organize files in your exact desired sequence."
-          },
-          {
-            "@type": "HowToStep",
-            "position": 3,
-            "name": "Combine and Download",
-            "text": "Click Merge Files Now. The client-side engine unifies the page trees in milliseconds for instant download."
+      "description": "Zero-upload client-side PDF merger with drag-and-drop reordering and instant in-memory combining."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there a limit on how many PDF files I can merge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are no arbitrary software limits or daily task caps. You can merge as many documents as your device's available RAM can accommodate -- routinely 30 to 50+ files on modern browsers."
           }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is there a limit on how many PDF files I can merge?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "There are no arbitrary software limits or daily task caps. You can merge as many documents as your device's available RAM can accommodate — routinely 30 to 50+ files on modern browsers."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are original bookmarks, hyperlinks, and form fields preserved when merging?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. LocalDoc parses and clones page-level content streams, annotations, and internal links into the newly assembled document catalog."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do my confidential invoices or contracts leave my device?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Never. LocalDoc processes all files strictly inside your browser tab using WebAssembly and client-side JavaScript. Zero bytes are uploaded to remote servers."
-            }
+        },
+        {
+          "@type": "Question",
+          "name": "Are original bookmarks, hyperlinks, and form fields preserved when merging?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. LocalDoc parses and clones page-level content streams, annotations, and internal links into the newly assembled document catalog."
           }
-        ]
-      }
-    ]
-  }
-  </script>
+        },
+        {
+          "@type": "Question",
+          "name": "Do my confidential invoices or contracts leave my device?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. LocalDoc processes all files strictly inside your browser tab using WebAssembly and client-side JavaScript. Zero bytes are uploaded to remote servers."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div id="reading-progress"></div>
 
   <header class="site-header">
     <div class="container header-inner">
       <a href="../index.html" class="brand" title="LocalDoc Home">
-        <div class="brand-icon"><img src="../assets/icons/brand-logo.svg" alt="LocalDoc Logo" width="38" height="38"></div>
-        <span>LocalDoc</span>
-        <span class="brand-badge">Zero-Upload</span>
+        <div class="brand-icon">
+          <img src="../assets/icons/brand-logo.svg" alt="LocalDoc Logo" width="38" height="38">
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-title">LOCAL<span class="brand-accent">DOC</span></span>
+          <span class="brand-badge">ZERO-UPLOAD</span>
+        </div>
       </a>
 
       <ul class="nav-links">
-        <li><a href="../index.html" class="nav-link">All Tools</a></li>
-        <li><a href="../blog/index.html" class="nav-link">Blog & Guides</a></li>
-        <li><a href="../privacy.html" class="nav-link">Privacy Architecture</a></li>
-        <li><a href="../about.html" class="nav-link">About</a></li>
-        <li><a href="../contact.html" class="nav-link">Contact</a></li>
+        <li><a href="../index.html" class="nav-link" data-i18n="nav_all_tools"><span data-i18n="nav_all_tools">All Tools</span></a></li>
+        <li><a href="../blog/index.html" class="nav-link" data-i18n="nav_blog"><span data-i18n="nav_blog">Master Guides</span></a></li>
+        <li><a href="../privacy.html" class="nav-link" data-i18n="nav_privacy"><span data-i18n="nav_privacy">Privacy Architecture</span></a></li>
+        <li><a href="../about.html" class="nav-link" data-i18n="nav_about">About</a></li>
+        <li><a href="../contact.html" class="nav-link" data-i18n="nav_contact">Contact</a></li>
       </ul>
 
       <div class="header-actions">
-        <form role="search" onsubmit="event.preventDefault(); document.getElementById('search-modal-backdrop')?.classList.add('open');" style="margin:0; display:flex;">
-          <div class="search-trigger-btn" onclick="document.getElementById('search-modal-backdrop')?.classList.add('open')">
+        <form role="search" onsubmit="event.preventDefault(); document.getElementById('search-modal-backdrop').classList.add('open');" style="margin:0; display:flex;">
+          <div class="search-trigger-btn" onclick="document.getElementById('search-modal-backdrop').classList.add('open')">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             <input type="search" class="header-search-input" placeholder="Search tools &amp; guides..." aria-label="Search all tools and guides" autocomplete="off">
-            <span class="kbd-shortcut">âŒ˜K</span>
+            <span class="kbd-shortcut">&#8984;K</span>
           </div>
         </form>
         <button class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
         </button>
         <div class="privacy-pill">
-          <span>100% Local RAM</span>
+          <span data-i18n="offline_badge">100% Local RAM</span>
         </div>
         <div class="lang-select-wrap">
           <select class="lang-select" aria-label="Select Language"></select>
@@ -166,7 +313,7 @@
     </div>
   </header>
 
-  <main class="container" style="padding-top:24px; padding-bottom:60px;">
+  <main id="main-content" class="container" style="padding-top:24px; padding-bottom:60px;">
     <!-- Breadcrumbs -->
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="../index.html">Home</a>
@@ -176,7 +323,9 @@
       <span>Merge PDF</span>
     </nav>
 
-    <section class="tool-workspace">
+    <div id="video-section-wrap" style="max-width:900px;margin:0 auto 0;">
+  </div>
+  <section class="tool-workspace">
       <div class="tool-workspace-header">
         <div class="tool-workspace-badge">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
@@ -184,6 +333,9 @@
         </div>
         <h1>Merge PDF Files Online</h1>
         <p class="tool-desc">Combine multiple PDF documents, receipts, and reports into a single file with custom ordering and zero server uploads.</p>
+
+      <!-- Keyword Synonyms Bar -->
+      
       </div>
 
       <!-- SEO Featured Snippet Definition Box (Google Answer Box Target) -->
@@ -196,32 +348,59 @@
       <!-- Drop Zone -->
       <div class="drop-zone" id="drop-zone">
         <div class="drop-zone-icon">
-          <img src="../assets/icons/merge-pdf.svg" alt="Merge PDF Files Online Icon" width="48" height="48">
+          <img src="../assets/icons/merge-pdf.svg" alt="Merge PDF Files Online Icon" width="48" height="48" loading="lazy" decoding="async">
         </div>
         <div class="drop-zone-text">
-          <h3>Drop multiple PDF documents here</h3>
-          <p>Or click to browse from your device. 100% in-browser private execution.</p>
+          <h3 data-i18n="drop_title_pdf">Drop multiple PDF documents here</h3>
+          <p data-i18n="drop_sub_pdf">Or click to browse from your device. 100% in-browser private execution.</p>
         </div>
-        <button class="btn btn-primary btn-lg" id="browse-btn">Select PDF Files</button>
-        <input type="file" id="file-input" accept="application/pdf" multiple style="display:none;">
+        <button class="btn btn-primary btn-lg" id="browse-btn" onclick="event.stopPropagation(); document.getElementById('file-input')  ?  document.getElementById('file-input').click() : null"><span data-i18n="browse_btn_pdf">Select PDF Files</span></button>
       </div>
+      <input type="file" id="file-input" accept=".pdf,application/pdf" multiple style="position:absolute; width:1px; height:1px; opacity:0.01; clip:rect(0,0,0,0); overflow:hidden;">
 
       <!-- Reorderable Document Queue -->
       <div id="queue-container" style="display:none; margin-top:24px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-primary);">Document Queue (<span id="queue-count">0</span> files)</h4>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-outline" id="add-more-btn" style="padding:4px 10px; font-size:0.78rem;">+ Add More Files</button>
-            <button class="btn btn-outline" id="clear-all-btn" style="padding:4px 10px; font-size:0.78rem;">Clear All</button>
+        <!-- Pre-Flight Lock / Error Warning Banner -->
+        <div id="queue-warning-banner" style="display:none; background:rgba(239, 68, 68, 0.1); border:1px solid var(--danger, #EF4444); color:var(--danger, #EF4444); border-radius:var(--radius-sm, 8px); padding:12px 16px; margin-bottom:14px; font-size:0.88rem; align-items:center; gap:10px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <div style="flex:1;">
+            <strong>Action Required:</strong> <span id="queue-warning-msg">Some files are password-protected or corrupt. Please remove them before merging.</span>
           </div>
         </div>
-        <div class="reorder-list" id="reorder-list"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-primary); margin:0;">
+              Document Queue (<span id="queue-count">0</span> files)
+            </h4>
+            <span style="font-size:0.75rem; color:var(--text-muted);">Drag visual thumbnails or use arrows to rearrange merge order.</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" id="add-more-btn" style="padding:4px 10px; font-size:0.78rem;">+ Add More Files</button>
+            <button class="btn btn-outline" id="clear-all-btn" style="padding:4px 10px; font-size:0.78rem;"><span data-i18n="queue_clear_all">Clear All</span></button>
+          </div>
+        </div>
+
+        <!-- Intelligent Sorting Toolbar -->
+        <div class="queue-sort-toolbar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:8px 12px; background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--radius-sm); margin-bottom:14px;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span style="font-size:0.75rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.04em; margin-right:4px;">Auto-Sort:</span>
+            <button type="button" class="btn btn-outline" id="sort-natural-btn" title="Sort naturally: invoice-1, invoice-2, invoice-10" style="padding:3px 9px; font-size:0.75rem;">A &rarr; Z (Natural 1, 2, 10)</button>
+            <button type="button" class="btn btn-outline" id="sort-reverse-btn" title="Reverse document order" style="padding:3px 9px; font-size:0.75rem;">Reverse Order</button>
+            <button type="button" class="btn btn-outline" id="sort-size-btn" title="Sort smallest to largest" style="padding:3px 9px; font-size:0.75rem;">By File Size</button>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted); font-weight:600;" id="queue-total-size">
+            Total: 0 KB
+          </div>
+        </div>
+
+        <div class="merge-queue-grid" id="reorder-list"></div>
       </div>
 
       <!-- Action Bar -->
       <div class="action-bar" id="action-bar" style="display:none; margin-top:24px; justify-content:center; gap:16px;">
         <button class="btn btn-primary btn-lg" id="process-btn">
-          <span>Merge All PDFs</span> &rarr;
+          <span data-i18n="action_merge">Merge PDF Files</span> &rarr;
         </button>
       </div>
 
@@ -230,15 +409,15 @@
         <div class="workflow-steps-indicator">
           <div class="workflow-step-node workflow-step-1">
             <div class="workflow-step-circle">1</div>
-            <div class="workflow-step-label">Loading Files</div>
+            <div class="workflow-step-label" data-i18n="step_1">Scanning &amp; Reading</div>
           </div>
           <div class="workflow-step-node workflow-step-2">
             <div class="workflow-step-circle">2</div>
-            <div class="workflow-step-label">Merging Pages</div>
+            <div class="workflow-step-label" data-i18n="step_2">Merging Pages &amp; Bookmarks</div>
           </div>
           <div class="workflow-step-node workflow-step-3">
             <div class="workflow-step-circle">3</div>
-            <div class="workflow-step-label">Ready</div>
+            <div class="workflow-step-label" data-i18n="step_3">Ready</div>
           </div>
         </div>
         <div class="workflow-progress-track">
@@ -251,29 +430,44 @@
       </div>
 
       <!-- Result Card -->
-      <div class="result-card" id="result-card" style="display:none;">
-        <div class="result-details">
-          <h3 id="result-title">Merged PDF Ready!</h3>
-          <p id="result-meta">Ready for instant download. Zero bytes transmitted.</p>
+      <div class="result-card" id="result-card" style="display:none; flex-direction:column; align-items:stretch; gap:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+          <div class="result-details" style="text-align:left;">
+            <h3 id="result-title" style="margin:0 0 4px 0; color:var(--text-primary);">Merged PDF Ready!</h3>
+            <p id="result-meta" style="margin:0; font-size:0.88rem; color:var(--text-secondary);">Ready for instant download. Zero bytes transmitted.</p>
+          </div>
+          <div class="result-actions" style="display:flex; gap:10px;">
+            <button class="btn btn-primary btn-lg" id="download-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span data-i18n="action_download_pdf">Download Merged PDF</span>
+            </button>
+          </div>
         </div>
-        <div class="result-actions">
-          <button class="btn btn-primary btn-lg" id="download-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span>Download Merged PDF</span>
-          </button>
+
+        <!-- 1. Smart Optimization / Bloat Warning Box -->
+        <div id="bloat-alert-box" style="display:none; background:rgba(245, 158, 11, 0.08); border:1px solid #F59E0B; border-radius:var(--radius-sm); padding:14px 16px; text-align:left;">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <div style="flex:1;">
+              <strong style="color:var(--text-primary); font-size:0.92rem;" id="bloat-title">File Bloat Warning: Merged PDF Is Larger Than Inputs</strong>
+              <p style="margin:4px 0 10px; font-size:0.85rem; color:var(--text-secondary); line-height:1.5;" id="bloat-desc">
+                Merging repeated font descriptors and uncompressed object streams caused the output file to grow. Optimize font subsets and compress stream buffers with 1 click.
+              </p>
+              <button type="button" class="btn btn-warning" id="compress-merged-btn" style="background:#D97706; color:#FFFFFF; border:none; padding:7px 16px; font-size:0.85rem; font-weight:700; border-radius:var(--radius-sm); cursor:pointer; display:inline-flex; align-items:center; gap:8px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                <span>Optimize &amp; Compress Merged PDF (1-Click)</span>
+              </button>
+            </div>
+          </div>
         </div>
+
+        <div id="quick-actions-container"></div>
       </div>
     </section>
 
     <!-- Comprehensive Content Moat & Guide -->
     <article class="tool-guide-wrap">
-      <!-- 1. Real-Device Performance Telemetry Banner -->
-      <div class="tool-telemetry-banner">
-        <div class="telemetry-icon-pulse">⚡</div>
-        <div class="telemetry-text">
-          <strong>Real-Device Performance Benchmark:</strong> Merged 6 distinct PDF documents (total 42 pages, 18.2 MB) into a single unified binder in <strong>0.68 seconds</strong> on a mid-range Android phone (Snapdragon 778G) and <strong>0.19 seconds</strong> on Desktop Chrome. Page trees and indirect object references stitched directly in browser memory.
-        </div>
-      </div>
+
 
       <!-- 3. Step-by-Step How-To Guide -->
       <h2>How to Combine Multiple PDF Files Online for Free</h2>
@@ -297,20 +491,7 @@
         </div>
       </div>
 
-      <!-- 4. Deep Technical Architecture: ISO 32000-1 Page Tree Synthesis -->
-      <div class="tool-tech-card">
-        <h2>Technical Architecture: In-Memory PDF Page Tree Synthesis</h2>
-        <p>Combining PDF files is substantially more complex than concatenating raw binary streams. Each individual PDF conformant with <strong>ISO 32000-1</strong> contains a hierarchical document catalog (<code>/Root</code>), a recursive page tree (<code>/Pages</code>), and an indirect object table (<code>XRef</code>) mapping fonts, images, and content streams to unique numeric object identifiers (e.g. <code>12 0 R</code>).</p>
-
-        <p>If two distinct PDF files both define an indirect object as <code>5 0 obj</code>, blindly appending the files causes fatal collisions that corrupt the document. LocalDoc resolves this entirely in your browser using high-performance typed array graph rewriting:</p>
-
-        <ul style="margin: 12px 0 16px 20px; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7;">
-          <li><strong>Object Renumbering & Reference Remapping:</strong> LocalDoc parses the source documents' binary object tables and assigns new, non-overlapping indirect object IDs to each imported page node, content stream, and embedded font dictionary.</li>
-          <li><strong>Hierarchical Page Tree Merging:</strong> A single master <code>/Pages</code> root node is synthesized. Each incoming page is appended into the master <code>/Kids</code> array, updating the cumulative <code>/Count</code> attribute while preserving individual page dimensions, media boxes, and rotation angles.</li>
-          <li><strong>Resource Dictionary Deduplication:</strong> Shared vector resources (such as standard RGB color spaces and device-independent font descriptors) are referenced cleanly, preventing exponential file bloat.</li>
-          <li><strong>Isolated RAM Execution:</strong> The synthesized document is compiled into an in-memory <code>Uint8Array</code> buffer and emitted as an ephemeral blob URL. Zero network requests occur, safeguarding confidential contracts, bank statements, and medical records.</li>
-        </ul>
-      </div>
+      
 
       <!-- 5. Comparison Table: LocalDoc vs Cloud PDF Mergers -->
       <h2>LocalDoc vs Traditional Cloud PDF Mergers</h2>
@@ -354,7 +535,7 @@
         <details class="faq-accordion-item" open>
           <summary>Can I merge PDF files that have different page orientations or sizes?</summary>
           <div class="faq-accordion-answer">
-            <p>Yes. LocalDoc preserves the individual <code>/MediaBox</code>, <code>/CropBox</code>, and <code>/Rotate</code> tags for every single page. A portrait A4 page can seamlessly precede a landscape US Letter CAD drawing without distortion.</p>
+            <p>Yes. LocalDoc preserves the individual <code>/MediaBox</code>, <code>/CropBox</code>, and <code>/Rotate</code> tags for every single page. A portrait A4 page can smoothly precede a landscape US Letter CAD drawing without distortion.</p>
           </div>
         </details>
 
@@ -400,7 +581,7 @@
       <!-- Companion Guide Banner (SEO 2-Way Internal Linking) -->
       <div class="companion-guide-banner">
         <div class="companion-guide-content">
-          <div class="companion-guide-icon">ðŸ“–</div>
+          <div class="companion-guide-icon">&#128214;</div>
           <div class="companion-guide-text">
             <h4>In-Depth Technical Guide: How to Combine Multiple PDF Files Offline</h4>
             <p>Learn about zero-upload binder compilation, bookmarks preservation, and client-side memory safety.</p>
@@ -415,35 +596,103 @@
       <h3 class="related-tools-title">Related Document Tools</h3>
       <div class="related-tools-grid">
         <a href="split-pdf.html" class="related-tool-card">
-          <img src="../assets/icons/split-pdf.svg" alt="Split PDF">
+          <img src="../assets/icons/split-pdf.svg" alt="Split PDF" width="32" height="32" loading="lazy" decoding="async">
           <div>
             <h4>Split PDF</h4>
             <p>Extract ranges or burst pages</p>
           </div>
         </a>
         <a href="compress-pdf.html" class="related-tool-card">
-          <img src="../assets/icons/compress-pdf.svg" alt="Compress PDF">
+          <img src="../assets/icons/compress-pdf.svg" alt="Compress PDF" width="32" height="32" loading="lazy" decoding="async">
           <div>
             <h4>Compress PDF</h4>
             <p>Reduce PDF file size in RAM</p>
           </div>
         </a>
         <a href="rotate-pdf.html" class="related-tool-card">
-          <img src="../assets/icons/rotate-pdf.svg" alt="Rotate PDF">
+          <img src="../assets/icons/rotate-pdf.svg" alt="Rotate PDF" width="32" height="32" loading="lazy" decoding="async">
           <div>
             <h4>Rotate PDF</h4>
             <p>Permanently rotate PDF pages</p>
           </div>
         </a>
         <a href="page-numbers.html" class="related-tool-card">
-          <img src="../assets/icons/page-numbers.svg" alt="Add Page Numbers">
+          <img src="../assets/icons/page-numbers.svg" alt="Add Page Numbers" width="32" height="32" loading="lazy" decoding="async">
           <div>
             <h4>Add Page Numbers</h4>
             <p>Number pages with custom formats</p>
           </div>
         </a>
+        <a href="photo-resizer-20kb.html" class="related-tool-card">
+          <img src="../assets/icons/crop.svg" alt="Photo Resizer 20KB" width="32" height="32" loading="lazy" decoding="async">
+          <div>
+            <h4>Photo Resizer 20KB</h4>
+            <p>Compress image to exact 20KB for portals</p>
+          </div>
+        </a>
+        <a href="../blog/document-security-redaction-best-practices.html" class="related-tool-card">
+          <img src="../assets/icons/lock.svg" alt="PDF Redaction Security Guide" width="32" height="32" loading="lazy" decoding="async">
+          <div>
+            <h4>PDF Redaction Guide</h4>
+            <p>Permanent document data sanitization</p>
+          </div>
+        </a>
       </div>
     </section>
+  
+    <!-- Interactive Tool Feedback & Rating Widget -->
+    <section class="tool-feedback-section" aria-label="Tool Feedback &amp; Rating">
+      <div class="feedback-card">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary); background:var(--primary-subtle); padding:3px 10px; border-radius:var(--radius-full); margin-bottom:8px;">
+            <span>User Experience</span>
+          </div>
+          <h3 style="font-size:1.15rem; font-weight:800; color:var(--text-primary); margin:0 0 4px;">Was this tool helpful?</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">Rate your local processing experience to help us improve.</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+          <div class="rating-stars" role="radiogroup" aria-label="Tool Rating" style="display:flex; gap:4px;">
+            <button type="button" class="star-btn" data-star="1" aria-label="Rate 1 out of 5 stars">&#9733;</button>
+            <button type="button" class="star-btn" data-star="2" aria-label="Rate 2 out of 5 stars">&#9733;</button>
+            <button type="button" class="star-btn" data-star="3" aria-label="Rate 3 out of 5 stars">&#9733;</button>
+            <button type="button" class="star-btn" data-star="4" aria-label="Rate 4 out of 5 stars">&#9733;</button>
+            <button type="button" class="star-btn" data-star="5" aria-label="Rate 5 out of 5 stars">&#9733;</button>
+          </div>
+          
+          <div class="feedback-actions" style="display:flex; gap:8px;">
+            <button type="button" class="feedback-btn-thumb feedback-up" aria-label="Helpful - works great">
+              <span>&#128077;</span> Helpful
+            </button>
+            <button type="button" class="feedback-btn-thumb feedback-down" aria-label="Needs improvement">
+              <span>&#128078;</span> Needs Fix
+            </button>
+          </div>
+        </div>
+
+        <div class="feedback-status-msg" style="display:none; width:100%; padding:10px 14px; border-radius:var(--radius-sm); background:var(--accent-emerald-subtle, #ecfdf5); border:1px solid var(--accent-emerald, #059669); color:var(--text-primary); font-size:0.86rem; line-height:1.4;" aria-live="polite"></div>
+      </div>
+    </section>
+
+
+      <!-- Section 4.2: Related Guides Module -->
+      <section style="margin-top:36px;padding-top:28px;border-top:1px solid var(--line);">
+        <h2 style="font-size:1.1rem;font-weight:800;color:var(--text-primary);margin-bottom:16px;">Related Guides &amp; Tools</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+        <a href="../blog/merge-pdf-guide.html" style="display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--bg-body);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text-primary);text-decoration:none;font-size:0.88rem;font-weight:600;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--line)'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          How to Merge Multiple PDFs
+        </a>
+        <a href="../pages/split-pdf.html" style="display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--bg-body);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text-primary);text-decoration:none;font-size:0.88rem;font-weight:600;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--line)'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          Split PDF Pages
+        </a>
+        <a href="../pages/compress-pdf.html" style="display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--bg-body);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text-primary);text-decoration:none;font-size:0.88rem;font-weight:600;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--line)'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          Compress Merged PDF
+        </a>
+        </div>
+      </section>
   </main>
 
     <!-- Footer -->
@@ -452,78 +701,95 @@
       <div class="footer-top">
         <div class="footer-brand">
           <h3>LocalDoc</h3>
-          <p>The world's leading client-side document processing platform. All processing runs 100% inside your device memory. Zero cloud uploads. Zero data harvesting.</p>
+          <p data-i18n="footer_desc">A high-precision client-side document processing platform. All processing runs 100% inside your device memory. Zero cloud uploads. Zero data harvesting.</p>
           <div style="margin-top:16px;">
-            <a href="../index.html" class="btn btn-outline" style="font-size:0.8rem;padding:6px 14px;">Explore All Tools</a>
+            <a href="../index.html" class="btn btn-outline" data-i18n="footer_explore_all" style="font-size:0.8rem;padding:6px 14px;">Explore All Tools</a>
           </div>
         </div>
         <div class="footer-col">
-          <h4>Popular Tools</h4>
+          <h4 data-i18n="footer_col_tools" data-i18n="footer_col_tools">Popular Tools</h4>
           <ul class="footer-links">
-            <li><a href="compress-pdf.html" class="footer-link">Compress PDF</a></li>
-            <li><a href="merge-pdf.html" class="footer-link">Merge PDF</a></li>
-            <li><a href="pdf-to-word.html" class="footer-link">PDF to Word</a></li>
-            <li><a href="scan.html" class="footer-link">Document Scanner</a></li>
-            <li><a href="id-photo.html" class="footer-link">Biometric ID Studio</a></li>
-            <li><a href="scientific-calculator.html" class="footer-link">Scientific Calculator</a></li>
+            <li><a href="compress-pdf.html" class="footer-link" title="Compress PDF Tool"><span>Compress PDF Tool</span></a></li>
+            <li><a href="merge-pdf.html" class="footer-link"><span data-i18n="tool_merge_title">Merge PDF</span></a></li>
+            <li><a href="pdf-to-word.html" class="footer-link"><span data-i18n="tool_pdf_to_word_title">PDF to Word</span></a></li>
+            <li><a href="scan.html" class="footer-link"><span data-i18n="nav_scanner">Document Scanner</span></a></li>
+            <li><a href="id-photo.html" class="footer-link"><span data-i18n="nav_photo">Biometric ID Studio</span></a></li>
+            <li><a href="scientific-calculator.html" class="footer-link"><span data-i18n="nav_calc">Scientific Calculator</span></a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Guides &amp; Knowledge</h4>
+          <h4 data-i18n="footer_col_guides" data-i18n="footer_col_guides">Guides &amp; Knowledge</h4>
           <ul class="footer-links">
-            <li><a href="../blog/index.html" class="footer-link">45 Technical Guides</a></li>
-            <li><a href="../blog/compress-pdf-guide.html" class="footer-link">Compress PDF Guide</a></li>
-            <li><a href="../blog/scan-to-pdf-guide.html" class="footer-link">Mobile Scan Guide</a></li>
-            <li><a href="../blog/passport-photo-maker-guide.html" class="footer-link">Passport Photo Specs</a></li>
-            <li><a href="../faq.html" class="footer-link">FAQs &amp; Architecture</a></li>
+            <li><a href="../blog/index.html" class="footer-link"><span data-i18n="nav_blog">Master Guides</span></a></li>
+            <li><a href="../blog/compress-pdf-guide.html" class="footer-link" title="How to Compress PDF Guide"><span>How to Compress PDF Guide</span></a></li>
+            <li><a href="../blog/scan-to-pdf-guide.html" class="footer-link"><span data-i18n="guide_mobile_scan">Mobile Scan Guide</span></a></li>
+            <li><a href="../blog/passport-photo-maker-guide.html" class="footer-link"><span data-i18n="guide_passport_photo">Passport Photo Specs</span></a></li>
+            <li><a href="../faq.html" class="footer-link"><span data-i18n="legal_faq">FAQs &amp; Architecture</span></a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Privacy &amp; Legal</h4>
+          <h4 data-i18n="footer_col_legal" data-i18n="footer_col_legal">Privacy &amp; Legal</h4>
           <ul class="footer-links">
-            <li><a href="../privacy.html" class="footer-link">Privacy Policy</a></li>
-            <li><a href="../terms.html" class="footer-link">Terms of Service</a></li>
-            <li><a href="../disclaimer.html" class="footer-link">Disclaimer</a></li>
-            <li><a href="../about.html" class="footer-link">About LocalDoc</a></li>
-            <li><a href="../contact.html" class="footer-link">Contact Support</a></li>
-            <li><a href="../sitemap.html" class="footer-link">HTML Sitemap</a></li>
-            <li><a href="../sitemap.xml" class="footer-link">XML Sitemap</a></li>
+            <li><a href="../privacy.html" class="footer-link"><span data-i18n="legal_privacy">Privacy Policy</span></a></li>
+            <li><a href="../terms.html" class="footer-link"><span data-i18n="legal_terms">Terms of Service</span></a></li>
+            <li><a href="../disclaimer.html" class="footer-link"><span data-i18n="legal_disclaimer">Disclaimer</span></a></li>
+            <li><a href="../about.html" class="footer-link"><span data-i18n="legal_about">About LocalDoc</span></a></li>
+            <li><a href="../contact.html" class="footer-link"><span data-i18n="legal_contact">Contact Support</span></a></li>
+            <li><a href="../sitemap.html" class="footer-link"><span data-i18n="legal_sitemap">HTML Sitemap</span></a></li>
+            <li><a href="../sitemap.xml" class="footer-link"><span data-i18n="footer_xml_sitemap">XML Sitemap</span></a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 localdoc.org. All rights reserved. Zero cloud uploads.</p>
-        <div class="footer-social-links">
-          <a href="https://github.com/amaadmazari" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
+        <p data-i18n="footer_rights">&copy; 2026 localdoc.org. <span data-i18n="footer_rights">All rights reserved. Zero cloud uploads.</span></p>
+                        <div class="footer-social-links">
+          <a href="https://wa.me/923150750652" target="_blank" rel="noopener noreferrer" class="social-link" title="Chat on WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="mailto:Amaadmazari@gmail.com" class="social-link" title="Direct Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>Email</span>
+          </a>
+          <a href="https://www.youtube.com/@Localdoc-org" target="_blank" rel="noopener noreferrer" class="social-link" title="YouTube Channel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span>YouTube</span>
+          </a>
+          <a href="https://web.facebook.com/profile.php?id=61595067776430" target="_blank" rel="noopener noreferrer" class="social-link" title="Facebook Page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a href="https://github.com/AmaadMazari" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub Profile">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
             <span>GitHub</span>
           </a>
-          <a href="https://twitter.com/localdoc_org" target="_blank" rel="noopener noreferrer" class="social-link" title="Twitter / X">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
-            <span>Twitter</span>
-          </a>
-          <a href="https://linkedin.com/in/amaadmazari" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-            <span>LinkedIn</span>
-          </a>
         </div>
-      </div>
+</div>
     </div>
     </footer>
 
-  <script src="../js/core/i18n.js"></script>
-  <script src="../js/core/ui-utils.js"></script>
-  <script src="../js/lib/pdf-lib.min.js"></script>
-  <script src="../js/tools/organize.js"></script>
+  <script src="../js/core/i18n.js?v=20260921-v26"></script>
+  <script src="../js/core/ui-utils.js?v=20260921-v26"></script>
+  <script src="../js/core/pdf-validator.js?v=20260921-v26"></script>
+  <script src="../js/lib/pdf.min.js?v=20260921-v26"></script>
+  <script src="../js/lib/pdf-lib.min.js?v=20260921-v26"></script>
+  <script src="../js/tools/organize.js?v=20260921-v26"></script>
 
   <script>
-    let queueFiles = [];
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = '../js/lib/pdf.worker.min.js?v=20260921-v26';
+    }
+
+    // Queue of documents: Array of { id, file, status: 'ready'|'locked'|'corrupt'|'scanning', errorMsg, pageCount, thumbnail }
+    let queueItems = [];
     let resultData = null;
+    let draggedIndex = null;
 
     const dropZone = document.getElementById("drop-zone");
     const fileInput = document.getElementById("file-input");
     const queueContainer = document.getElementById("queue-container");
     const queueCount = document.getElementById("queue-count");
+    const queueTotalSize = document.getElementById("queue-total-size");
     const reorderList = document.getElementById("reorder-list");
     const addMoreBtn = document.getElementById("add-more-btn");
     const clearAllBtn = document.getElementById("clear-all-btn");
@@ -531,75 +797,316 @@
     const processBtn = document.getElementById("process-btn");
     const resultCard = document.getElementById("result-card");
     const downloadBtn = document.getElementById("download-btn");
+    const queueWarningBanner = document.getElementById("queue-warning-banner");
+    const queueWarningMsg = document.getElementById("queue-warning-msg");
+    const bloatAlertBox = document.getElementById("bloat-alert-box");
+    const compressMergedBtn = document.getElementById("compress-merged-btn");
+
+    const sortNaturalBtn = document.getElementById("sort-natural-btn");
+    const sortReverseBtn = document.getElementById("sort-reverse-btn");
+    const sortSizeBtn = document.getElementById("sort-size-btn");
 
     addMoreBtn.addEventListener("click", () => fileInput.click());
 
-    UIUtils.setupDropZone(dropZone, fileInput, function(files) {
-      if (files.length > 0) {
-        for (const file of files) {
-          queueFiles.push(file);
-        }
-        renderQueue();
-      }
+    // 3. Intelligent Auto-Sort Function (Natural numeric sort: 1, 2, 10)
+    function sortQueueNatural() {
+      queueItems.sort((a, b) => a.file.name.localeCompare(b.file.name, undefined, { numeric: true, sensitivity: 'base' }));
+      renderQueue();
+    }
+
+    sortNaturalBtn.addEventListener("click", sortQueueNatural);
+    sortReverseBtn.addEventListener("click", () => {
+      queueItems.reverse();
+      renderQueue();
+    });
+    sortSizeBtn.addEventListener("click", () => {
+      queueItems.sort((a, b) => a.file.size - b.file.size);
+      renderQueue();
     });
 
-    function renderQueue() {
-      if (queueFiles.length === 0) {
-        queueContainer.style.display = "none";
-        actionBar.style.display = "none";
-        return;
+    // Pre-flight file verification: scan for encryption / corrupt files immediately
+    async function handleFilesSelected(files) {
+      if (!files || files.length === 0) return;
+
+      const newItems = [];
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const item = {
+          id: 'doc_' + Math.random().toString(36).substring(2, 9) + '_' + Date.now(),
+          file: file,
+          status: 'scanning',
+          errorMsg: '',
+          pageCount: null,
+          thumbnail: null
+        };
+        newItems.push(item);
       }
 
-      reorderList.innerHTML = '';
-      queueCount.textContent = queueFiles.length;
+      // Append and apply natural sort initially
+      queueItems = queueItems.concat(newItems);
+      queueItems.sort((a, b) => a.file.name.localeCompare(b.file.name, undefined, { numeric: true, sensitivity: 'base' }));
 
-      queueFiles.forEach((file, idx) => {
-        const item = document.createElement("div");
-        item.className = "reorder-item";
-
-        item.innerHTML = 
-          <div class="reorder-item-left">
-            <span class="reorder-item-num">#</span>
-            <img src="../assets/icons/merge-pdf.svg" width="24" height="24" alt="PDF">
-            <div>
-              <h5 style="margin:0; font-size:0.88rem; color:var(--text-primary); font-weight:700;"></h5>
-              <span style="font-size:0.75rem; color:var(--text-muted);"></span>
-            </div>
-          </div>
-          <div class="reorder-item-actions">
-            <button class="btn btn-outline" style="padding:3px 8px; font-size:0.75rem;" onclick="moveItem(, -1)" >â†‘ Move Up</button>
-            <button class="btn btn-outline" style="padding:3px 8px; font-size:0.75rem;" onclick="moveItem(, 1)" >â†“ Move Down</button>
-            <button class="btn btn-outline" style="padding:3px 8px; font-size:0.75rem; color:var(--danger);" onclick="removeItem()">âœ•</button>
-          </div>
-        ;
-
-        reorderList.appendChild(item);
-      });
-
+      dropZone.style.display = "none";
       queueContainer.style.display = "block";
       actionBar.style.display = "flex";
       resultCard.style.display = "none";
+      renderQueue();
+
+      // 5. Scan each file immediately in background for password lock or corruption
+      for (const item of newItems) {
+        await scanFileItem(item);
+      }
+    }
+
+    async function scanFileItem(item) {
+      try {
+        const buf = await UIUtils.readFileAsArrayBuffer(item.file);
+        let isLocked = false;
+        let pageCount = null;
+
+        // Header check
+        if (typeof window.LocalDocPDFValidator !== 'undefined') {
+          const check = await window.LocalDocPDFValidator.validatePdfBytes(buf);
+          if (!check.valid) {
+            if (check.reason === 'locked') {
+              isLocked = true;
+            } else {
+              item.status = 'corrupt';
+              item.errorMsg = 'Corrupt or unreadable PDF file';
+              renderQueue();
+              return;
+            }
+          }
+        }
+
+        if (!isLocked) {
+          try {
+            const doc = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: false });
+            if (doc.isEncrypted) {
+              isLocked = true;
+            } else {
+              pageCount = doc.getPageCount();
+            }
+          } catch (err) {
+            const msg = (err && err.message) ? err.message.toLowerCase() : '';
+            if (msg.includes('encrypt') || msg.includes('password') || msg.includes('protected') || err.name === 'EncryptedPDFError') {
+              isLocked = true;
+            } else {
+              item.status = 'corrupt';
+              item.errorMsg = 'Corrupt PDF structure';
+              renderQueue();
+              return;
+            }
+          }
+        }
+
+        if (isLocked) {
+          item.status = 'locked';
+          item.errorMsg = 'Password-Protected (Locked)';
+        } else {
+          item.status = 'ready';
+          item.pageCount = pageCount;
+        }
+      } catch (e) {
+        item.status = 'corrupt';
+        item.errorMsg = 'Error reading file in RAM';
+      }
+
+      renderQueue();
+
+      // 4. If ready, render first page visual thumbnail
+      if (item.status === 'ready') {
+        renderThumbnailForItem(item);
+      }
+    }
+
+    async function renderThumbnailForItem(item) {
+      if (item.thumbnail || item.status !== 'ready') return;
+      try {
+        const buf = await UIUtils.readFileAsArrayBuffer(item.file);
+        const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(buf.slice(0)), isEvalSupported: false });
+        const pdf = await loadingTask.promise;
+        item.pageCount = pdf.numPages;
+
+        const page = await pdf.getPage(1);
+        const originalVp = page.getViewport({ scale: 1.0 });
+        const targetScale = Math.min(1.0, 160 / Math.max(1, originalVp.width));
+        const viewport = page.getViewport({ scale: targetScale });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
+        const ctx = canvas.getContext('2d', { alpha: false });
+
+        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        item.thumbnail = canvas.toDataURL('image/jpeg', 0.85);
+
+        // Update DOM card
+        const imgEl = document.getElementById('thumb-img-' + item.id);
+        const skelEl = document.getElementById('thumb-skel-' + item.id);
+        const pageBadgeEl = document.getElementById('pages-badge-' + item.id);
+
+        if (imgEl && skelEl) {
+          imgEl.src = item.thumbnail;
+          imgEl.style.display = 'block';
+          skelEl.style.display = 'none';
+        }
+        if (pageBadgeEl) {
+          pageBadgeEl.textContent = `${item.pageCount} ${item.pageCount === 1 ? 'page' : 'pages'}`;
+        }
+      } catch (err) {
+        console.warn('Thumbnail generation notice:', err);
+      }
+    }
+
+    UIUtils.setupDropZone(dropZone, fileInput, handleFilesSelected);
+
+    // Render Queue UI
+    function renderQueue() {
+      if (queueItems.length === 0) {
+        dropZone.style.display = "block";
+        queueContainer.style.display = "none";
+        actionBar.style.display = "none";
+        queueWarningBanner.style.display = "none";
+        return;
+      }
+
+      queueCount.textContent = queueItems.length;
+      let totalBytes = 0;
+      queueItems.forEach(item => totalBytes += (item.file.size || 0));
+      queueTotalSize.textContent = `Total: ${UIUtils.formatBytes(totalBytes)}`;
+
+      reorderList.innerHTML = '';
+
+      let lockedCount = 0;
+      let corruptCount = 0;
+
+      queueItems.forEach((item, idx) => {
+        if (item.status === 'locked') lockedCount++;
+        if (item.status === 'corrupt') corruptCount++;
+
+        const card = document.createElement("div");
+        card.className = "merge-card";
+        card.id = "card-" + item.id;
+        card.setAttribute("draggable", "true");
+        card.dataset.index = idx;
+
+        if (item.status === 'locked') card.classList.add('is-locked');
+        if (item.status === 'corrupt') card.classList.add('is-corrupt');
+
+        const pagesLabel = item.pageCount ? `${item.pageCount} ${item.pageCount === 1 ? 'page' : 'pages'}` : (item.status === 'scanning' ? 'Scanning...' : '');
+
+        card.innerHTML = `
+          <div class="merge-card-header">
+            <span class="merge-card-badge">#${idx + 1}</span>
+            <button type="button" class="merge-card-remove" title="Remove Document" onclick="window.removeItem(${idx})">&times;</button>
+          </div>
+          <div class="merge-thumb-wrap">
+            <img class="merge-thumb-img" id="thumb-img-${item.id}" src="${item.thumbnail || ''}" style="${item.thumbnail ? 'display:block;' : 'display:none;'}" alt="Page 1 preview">
+            <div class="merge-thumb-skeleton" id="thumb-skel-${item.id}" style="${item.thumbnail ? 'display:none;' : 'display:flex;'}">
+              ${item.status === 'locked' ? `
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--danger, #EF4444)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span style="color:var(--danger, #EF4444); font-weight:700;">Locked</span>
+              ` : item.status === 'corrupt' ? `
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <span style="color:#F59E0B; font-weight:700;">Corrupt</span>
+              ` : `
+                <img src="../assets/icons/merge-pdf.svg" width="28" height="28" alt="PDF">
+                <span>Rendering...</span>
+              `}
+            </div>
+          </div>
+          <div class="merge-card-info">
+            <div class="merge-card-title" title="${item.file.name}">${item.file.name}</div>
+            <div class="merge-card-meta">
+              <span id="pages-badge-${item.id}">${pagesLabel}</span>
+              <span>${UIUtils.formatBytes(item.file.size)}</span>
+            </div>
+            ${item.errorMsg ? `<div style="font-size:0.7rem; color:var(--danger, #EF4444); font-weight:600; margin-top:2px;">${item.errorMsg}</div>` : ''}
+          </div>
+          <div class="merge-card-arrows">
+            <button type="button" class="btn btn-outline" title="Move Left" onclick="window.moveItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>&larr;</button>
+            <button type="button" class="btn btn-outline" title="Move Right" onclick="window.moveItem(${idx}, 1)" ${idx === queueItems.length - 1 ? 'disabled' : ''}>&rarr;</button>
+          </div>
+        `;
+
+        // Drag and drop event listeners
+        card.addEventListener("dragstart", (e) => {
+          draggedIndex = idx;
+          e.dataTransfer.effectAllowed = "move";
+          card.classList.add("is-dragging");
+        });
+
+        card.addEventListener("dragend", () => {
+          card.classList.remove("is-dragging");
+          document.querySelectorAll(".merge-card").forEach(c => c.classList.remove("is-drag-over"));
+          draggedIndex = null;
+        });
+
+        card.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = "move";
+        });
+
+        card.addEventListener("dragenter", () => {
+          if (draggedIndex !== idx) card.classList.add("is-drag-over");
+        });
+
+        card.addEventListener("dragleave", () => {
+          card.classList.remove("is-drag-over");
+        });
+
+        card.addEventListener("drop", (e) => {
+          e.preventDefault();
+          card.classList.remove("is-drag-over");
+          if (draggedIndex !== null && draggedIndex !== idx) {
+            const moved = queueItems.splice(draggedIndex, 1)[0];
+            queueItems.splice(idx, 0, moved);
+            renderQueue();
+          }
+        });
+
+        reorderList.appendChild(card);
+      });
+
+      // 5. Pre-flight lock / error enforcement
+      if (lockedCount > 0 || corruptCount > 0) {
+        queueWarningBanner.style.display = "flex";
+        queueWarningMsg.textContent = `${lockedCount > 0 ? lockedCount + ' file(s) are password-protected.' : ''} ${corruptCount > 0 ? corruptCount + ' file(s) are corrupt.' : ''} Remove or unlock them before merging.`;
+        processBtn.disabled = true;
+        processBtn.innerHTML = `<span>⚠️ Remove Locked / Corrupt Files (${lockedCount + corruptCount})</span>`;
+      } else {
+        queueWarningBanner.style.display = "none";
+        if (queueItems.length < 2) {
+          processBtn.disabled = true;
+          processBtn.innerHTML = `<span>Add at Least 2 PDFs to Merge</span>`;
+        } else {
+          processBtn.disabled = false;
+          processBtn.innerHTML = `<span data-i18n="action_merge">Merge ${queueItems.length} PDF Files</span> &rarr;`;
+        }
+      }
     }
 
     window.moveItem = function(idx, dir) {
       const target = idx + dir;
-      if (target < 0 || target >= queueFiles.length) return;
-      const temp = queueFiles[idx];
-      queueFiles[idx] = queueFiles[target];
-      queueFiles[target] = temp;
+      if (target < 0 || target >= queueItems.length) return;
+      const temp = queueItems[idx];
+      queueItems[idx] = queueItems[target];
+      queueItems[target] = temp;
       renderQueue();
     };
 
     window.removeItem = function(idx) {
-      queueFiles.splice(idx, 1);
+      queueItems.splice(idx, 1);
       renderQueue();
     };
 
     clearAllBtn.addEventListener("click", () => {
-      queueFiles = [];
+      queueItems = [];
       resultData = null;
       renderQueue();
       document.getElementById("workflow-progress").style.display = "none";
+      resultCard.style.display = "none";
     });
 
     function progressCb(pct, status) {
@@ -607,28 +1114,93 @@
       UIUtils.setWorkflowStep(step, pct, status);
     }
 
+    // Merge Action
     processBtn.addEventListener("click", async function() {
-      if (queueFiles.length < 2) {
+      if (queueItems.length < 2) {
         UIUtils.showToast("Please add at least 2 PDF documents to merge.", "error");
+        return;
+      }
+
+      // Safety verify: no locked or corrupt files
+      const badItems = queueItems.filter(item => item.status === 'locked' || item.status === 'corrupt');
+      if (badItems.length > 0) {
+        UIUtils.showToast("Cannot merge: Please remove password-protected or corrupt files first.", "error");
         return;
       }
 
       try {
         processBtn.disabled = true;
-        UIUtils.setWorkflowStep(0, 10, "Initializing local memory merger...");
+        UIUtils.setWorkflowStep(1, 10, "Initializing non-blocking merger in browser RAM...");
 
-        resultData = await PDFOrganize.mergePDF(queueFiles, progressCb);
+        const files = queueItems.map(item => item.file);
+        resultData = await PDFOrganize.mergePDF(files, progressCb);
 
         UIUtils.setWorkflowStep(3, 100, "Merge complete!");
         resultCard.style.display = "flex";
-        document.getElementById("result-meta").textContent = Size:  â€¢ Combined  Documents ( Total Pages);
-        UIUtils.renderQuickActions(resultCard, resultData.pdfBlob, "localdoc-merged-document.pdf");
-        UIUtils.showToast("PDF files merged successfully!", "success");
+
+        const resultSize = resultData.pdfBlob ? resultData.pdfBlob.size : 0;
+        document.getElementById("result-title").textContent = `Merged Document Ready! (${resultData.totalPages} Pages)`;
+        document.getElementById("result-meta").innerHTML = `
+          <strong>Original Total:</strong> ${UIUtils.formatBytes(resultData.totalInputBytes)} &bull; 
+          <strong>Merged Output:</strong> ${UIUtils.formatBytes(resultSize)} &bull; 
+          <strong>Bookmarks:</strong> Auto-preserved for all ${resultData.fileCount} documents
+        `;
+
+        // 1. Bloat detection
+        if (resultData.isBloated) {
+          bloatAlertBox.style.display = "block";
+          document.getElementById("bloat-title").textContent = `File Bloat Detected: Merged PDF is ${resultData.bloatPercentage}% Larger (+${UIUtils.formatBytes(resultData.bloatDifference)})`;
+          document.getElementById("bloat-desc").innerHTML = `
+            The merged file (${UIUtils.formatBytes(resultData.mergedSize)}) exceeds the sum of input files (${UIUtils.formatBytes(resultData.totalInputBytes)}) due to redundant font descriptors and uncompressed object streams. Click below to optimize and compress in 1 step.
+          `;
+        } else {
+          bloatAlertBox.style.display = "none";
+        }
+
+        UIUtils.renderQuickActions(document.getElementById("quick-actions-container"), resultData.pdfBlob, "localdoc-merged-document.pdf");
+        UIUtils.showToast("PDF files merged successfully with bookmark table of contents!", "success");
+        resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (err) {
         console.error(err);
-        UIUtils.showToast(err.message || "Operation failed", "error");
+        UIUtils.handleToolError(err, processBtn);
       } finally {
         processBtn.disabled = false;
+      }
+    });
+
+    // 1-Click Bloat Optimization / Compression Handler
+    compressMergedBtn.addEventListener("click", async function() {
+      if (!resultData || !resultData.pdfBlob) return;
+      try {
+        compressMergedBtn.disabled = true;
+        compressMergedBtn.innerHTML = '<span>⚡ Optimizing &amp; Compressing in RAM...</span>';
+        UIUtils.setWorkflowStep(2, 50, "Compressing font subsets & object streams...");
+
+        const compRes = await PDFOrganize.compressPDF(resultData.pdfBlob, 'recommended', progressCb);
+        resultData.pdfBlob = compRes.pdfBlob;
+        resultData.mergedSize = compRes.compressedSize;
+
+        UIUtils.setWorkflowStep(3, 100, "Optimization Complete!");
+        document.getElementById("result-meta").innerHTML = `
+          <strong>Original Total:</strong> ${UIUtils.formatBytes(resultData.totalInputBytes)} &bull; 
+          <strong style="color:var(--success);">Optimized Merged:</strong> ${UIUtils.formatBytes(compRes.compressedSize)} (-${compRes.savedPercentage}%) &bull; 
+          <strong>Bookmarks:</strong> Preserved
+        `;
+
+        bloatAlertBox.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px; color:var(--success); font-weight:700;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Optimization Complete! Successfully reduced by ${compRes.savedPercentage}% (${UIUtils.formatBytes(compRes.savedBytes)} saved).</span>
+          </div>
+        `;
+
+        UIUtils.renderQuickActions(document.getElementById("quick-actions-container"), resultData.pdfBlob, "localdoc-merged-document.pdf");
+        UIUtils.showToast("Merged PDF compressed and optimized!", "success");
+      } catch (err) {
+        console.error(err);
+        UIUtils.showToast("Compression failed: " + (err.message || err), "error");
+      } finally {
+        compressMergedBtn.disabled = false;
       }
     });
 
@@ -644,7 +1216,7 @@
     <div class="search-modal">
       <div class="search-modal-input-wrap">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="search" id="global-search-input" class="search-modal-input" placeholder="Search 29 tools &amp; 45 guides... (ESC to exit)" aria-label="Search all tools and guides">
+        <input type="search" id="global-search-input" class="search-modal-input" placeholder="Search tools &amp; master guides... (ESC to exit)" data-i18n-placeholder="search_modal_placeholder" data-i18n-aria="search_modal_aria" aria-label="Search all tools and guides">
         <span class="kbd-shortcut">ESC</span>
       </div>
       <ul id="global-search-results" class="search-results-list"></ul>
@@ -656,24 +1228,26 @@
     <div class="cookie-consent-inner">
       <div class="cookie-consent-content">
         <div class="cookie-consent-header">
-          <span class="cookie-icon" aria-hidden="true">ðŸª</span>
-          <strong>Privacy &amp; Cookie Preferences</strong>
+          <span class="cookie-icon" aria-hidden="true">&#127850;</span>
+          <strong data-i18n="cookie_banner_title">Privacy &amp; Cookie Preferences</strong>
         </div>
-        <p class="cookie-consent-text">
-          LocalDoc operates on a <strong>100% Zero-Upload, client-side architecture</strong>. Your documents, photos, and calculations are processed solely in your browser RAM and are never uploaded to any server. We use essential local storage for app preferences and anonymous telemetry to improve performance. Learn more in our <a href="../privacy.html" class="cookie-link">Privacy Policy</a>.
+        <p class="cookie-consent-text" data-i18n="cookie_banner_desc">
+          LocalDoc operates on a <strong>100% Zero-Upload, client-side architecture</strong>. Your documents, photos, and calculations are processed solely in your browser RAM and are never uploaded to any server. We use essential local storage for app preferences and anonymous telemetry to improve performance. Learn more in our <a href="../privacy.html" class="cookie-link"><span data-i18n="legal_privacy">Privacy Policy</span></a>.
         </p>
       </div>
       <div class="cookie-consent-actions">
         <button type="button" id="cookie-btn-essential" class="btn btn-outline cookie-btn">
-          Essential Only
+          <span data-i18n="cookie_btn_essential">Essential Only</span>
         </button>
         <button type="button" id="cookie-btn-accept" class="btn btn-primary cookie-btn">
-          Accept All
+          <span data-i18n="cookie_btn_accept">Accept All</span>
         </button>
       </div>
     </div>
   </aside>
 </body>
 </html>
+
+
 
 

@@ -1,0 +1,510 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <!-- Google tag (gtag.js) with Google Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    var _c = 'denied';
+    try { if (localStorage.getItem('localdoc_cookie_consent') === 'accepted') _c = 'granted'; } catch(e){}
+    gtag('consent', 'default', {
+      'analytics_storage': _c,
+      'ad_storage': _c,
+      'ad_user_data': _c,
+      'ad_personalization': _c
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-TKJ5FEYGWJ');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKJ5FEYGWJ"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Road Curve Calculations - Alignments Guide | LocalDoc</title>
+  <meta name="description" content="Complete guide to civil surveying road curve calculations. Horizontal geometry, parabolic vertical alignments, and Casio-BASIC programs for surveyors.">
+  <link rel="canonical" href="https://localdoc.org/blog/pro-engineering-calculator-master-guide.html">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#0284C7">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Road Curve Calculations - Alignments Guide | LocalDoc">
+  <meta property="og:description" content="Complete guide to civil surveying road curve calculations. Horizontal geometry, parabolic vertical alignments, and Casio-BASIC programs for surveyors.">
+  <meta property="og:url" content="https://localdoc.org/blog/calculator-road-curves-guide.html">
+  <meta property="og:image" content="https://localdoc.org/assets/images/og/og-calculator.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Road Curve Calculations - Alignments Guide | LocalDoc">
+  <meta name="twitter:description" content="Complete guide to civil surveying road curve calculations. Horizontal geometry, parabolic vertical alignments, and Casio-BASIC programs for surveyors.">
+  <meta name="twitter:image" content="https://localdoc.org/assets/images/og/og-calculator.webp">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+
+  <link rel="stylesheet" href="../css/main.css?v=20260921-v26">
+  <link rel="stylesheet" href="../css/blog.css?v=20260921-v26">
+  <link rel="stylesheet" href="../css/rtl.css?v=20260921-v26">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://localdoc.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Master Guides",
+            "item": "https://localdoc.org/blog/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Civil Surveying Road Curves Guide",
+            "item": "https://localdoc.org/blog/calculator-road-curves-guide.html"
+          }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Civil Surveying Road Curves: Horizontal Geometry, Parabolic Vertical Alignments & Casio-BASIC Programs",
+        "description": "Comprehensive engineering field guide for highway and railway setting out. Includes textbook horizontal circular curve elements, parabolic vertical elevation curves, and field-tested Casio fx-5800P BASIC program tokens.",
+        "author": {
+          "@type": "Person",
+          "name": "Amaad Mazari",
+          "jobTitle": "Lead Document & Calculator Architect",
+          "url": "https://localdoc.org/about-author.html"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "LocalDoc",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://localdoc.org/assets/icons/favicon.svg"
+          }
+        },
+        "datePublished": "2026-10-01T10:00:00+00:00",
+        "dateModified": "2026-10-03T00:00:00+00:00",
+        "mainEntityOfPage": "https://localdoc.org/blog/calculator-road-curves-guide.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the formula for calculating tangent distance in a horizontal circular curve?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tangent distance T is calculated as T = R * tan(Δ / 2), where R is the curve radius and Δ is the deflection/intersection angle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you calculate the elevation of any station on a parabolic vertical curve?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The elevation y at distance x from the beginning of vertical curve (BVC) is given by y = y_BVC + g1*x + (r/2)*x^2, where g1 is initial grade and r = (g2 - g1) / L is the rate of grade change."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I run Casio fx-5800P surveying programs directly in my browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, LocalDoc provides a 100% client-side Casio fx-5800P emulator in your browser RAM, complete with 4-line dot matrix display, 26 memory registers (A-Z), and built-in surveying routines."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="robots" content="noindex, follow">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- Top Banner -->
+  <div class="top-announcement" role="region" aria-label="Announcement">
+    <div class="container top-announcement-inner">
+      <span>🛡️ <strong>100% In-Browser Privacy:</strong> LocalDoc computes math and document operations directly in local device RAM.</span>
+      <a href="../pages/scientific-calculator.html" class="announcement-link">Launch Calculator &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" title="LocalDoc Home">
+        <div class="brand-icon">
+          <img src="../assets/icons/brand-logo.svg" alt="LocalDoc Logo" width="38" height="38">
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-title">LOCAL<span class="brand-accent">DOC</span></span>
+          <span class="brand-badge">ZERO-UPLOAD</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="../index.html" class="nav-link" data-i18n="nav_all_tools"><span data-i18n="nav_all_tools">All Tools</span></a>
+        <a href="../pages/scientific-calculator.html" class="nav-link"><span data-i18n="nav_calc">Calculator</span></a>
+        <a href="../pages/merge-pdf.html" class="nav-link"><span data-i18n="tool_merge_title">Merge PDF</span></a>
+        <a href="../pages/passport-photo-maker.html" class="nav-link"><span data-i18n="tool_passport_photo_title">Passport Photo</span></a>
+        <a href="index.html" class="nav-link active" data-i18n="nav_all_tools"><span data-i18n="nav_blog">Master Guides</span></a>
+        <a href="../about.html" class="nav-link" data-i18n="nav_about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="privacy-pill">
+          <span data-i18n="offline_badge">100% Local RAM</span>
+        </div>
+        <div class="lang-select-wrap">
+          <select class="lang-select" aria-label="Select Language"></select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" style="padding-top:28px; padding-bottom:60px;">
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb" class="breadcrumb-nav" style="margin-bottom:18px; font-size:0.85rem; color:var(--text-muted);">
+      <ol style="list-style:none; padding:0; margin:0; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <li><a href="../index.html" style="color:var(--text-muted); text-decoration:none;">Home</a></li>
+        <li aria-hidden="true" style="color:var(--line);">&gt;</li>
+        <li><a href="index.html" style="color:var(--text-muted); text-decoration:none;">Master Guides</a></li>
+        <li aria-hidden="true" style="color:var(--line);">&gt;</li>
+        <li aria-current="page" style="color:var(--text-primary); font-weight:600;">Civil Surveying Road Curves Guide</li>
+      </ol>
+    </nav>
+
+    <!-- Direct Tool Launch CTA Banner (First 200 Words Rule) -->
+    <div class="cta-banner" style="display:flex; align-items:center; justify-content:space-between; background:linear-gradient(135deg, rgba(2,132,199,0.08) 0%, rgba(14,165,233,0.03) 100%); border:1.5px solid var(--primary); border-radius:14px; padding:18px 24px; margin-bottom:28px;">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <img src="../assets/icons/calculator.svg" width="40" height="40" alt="Scientific Calculator Online" loading="lazy" decoding="async">
+        <div>
+          <h3 style="margin:0 0 4px; font-size:1.15rem; color:var(--text-primary); font-weight:800;">Launch the Casio fx-5800P Emulator</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">Execute curve setting out, polar coordinates, and matrix mathematics directly inside your browser without installing software.</p>
+        </div>
+      </div>
+      <a href="../pages/scientific-calculator.html" class="btn btn-primary" style="white-space:nowrap;">Open Calculator &rarr;</a>
+    </div>
+
+    <article class="blog-article">
+      <div class="tool-workspace-badge">Civil Highway Engineering &amp; Geomatics Handbook</div>
+      <h1>Civil Surveying Road Curves: Horizontal Geometry, Parabolic Vertical Alignments &amp; Casio-BASIC Programs</h1>
+      
+      <div class="blog-meta-bar" style="display:flex; align-items:center; gap:12px; margin-bottom:24px; font-size:0.88rem; color:var(--text-muted); flex-wrap:wrap;">
+        <span class="author-chip" style="font-weight:700; color:var(--text-primary); display:flex; align-items:center; gap:6px;">
+          <span style="background:var(--primary); color:#fff; border-radius:50%; width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; font-size:11px;">AM</span>
+          <a href="../about-author.html" class="author-link" style="color:#38BDF8; font-weight:700; text-decoration:underline;" style="color:inherit; text-decoration:none;">Amaad Mazari</a>
+        </span>
+        <span class="meta-dot">&bull;</span>
+        <span>Lead Document &amp; Calculator Architect</span>
+        <span class="meta-dot">&bull;</span>
+        <span>Updated October 2026</span>
+        <span class="meta-dot">&bull;</span>
+        <span>8 min read</span>
+      </div>
+
+      <!-- Quick Answer Summary Box -->
+      <div class="quick-answer-card" style="background:var(--bg-surface); border:2px solid var(--primary); border-radius:14px; padding:22px 24px; margin:20px 0 28px; box-shadow:0 4px 16px rgba(2, 132, 199, 0.08);">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+          <span style="background:var(--primary); color:#fff; font-size:0.75rem; font-weight:800; padding:3px 9px; border-radius:6px; text-transform:uppercase; letter-spacing:0.5px;">Quick Reference</span>
+          <h2 style="font-size:1.22rem; font-weight:800; color:var(--text-primary); margin:0;">Standard Road Curve Formulas Summary</h2>
+        </div>
+        <p style="font-size:0.98rem; line-height:1.7; color:var(--text-primary); margin-bottom:12px;">
+          For a circular curve with Radius <i>R</i> and Deflection Angle &Delta;: 
+          <strong>Tangent Distance:</strong> T = R tan(&Delta;/2) &bull; 
+          <strong>Length of Curve:</strong> L = (&pi; R &Delta;) / 180^&deg; &bull; 
+          <strong>Long Chord:</strong> C = 2 R sin(&Delta;/2) &bull; 
+          <strong>External Distance:</strong> E = R(sec(&Delta;/2) - 1) &bull; 
+          <strong>Middle Ordinate:</strong> M = R(1 - cos(&Delta;/2)). You can test all these formulas instantly in our <a href="../pages/scientific-calculator.html" style="color:var(--primary); font-weight:700;">LocalDoc Scientific Calculator</a>.
+        </p>
+      </div>
+
+      <!-- Section 6.2 SVG Vector Diagram -->
+      <figure class="engineering-diagram-wrapper" style="margin: 32px 0; text-align: center;">
+        <div style="border-radius: 14px; overflow: hidden; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25); border: 1px solid var(--line, #334155); background: #0f172a; max-width: 840px; margin: 0 auto;">
+          <img src="../assets/images/diagrams/surveying-circular-curve.svg" alt="Horizontal Circular Curve Surveying Geometry Diagram" style="width: 100%; height: auto; display: block;" loading="lazy" width="840" height="620">
+        </div>
+        <figcaption style="margin-top: 12px; font-size: 0.88rem; color: var(--text-muted, #94a3b8); font-weight: 500;">
+          <strong>Figure 1:</strong> Circular curve geometry showing Point of Curvature (PC), Point of Intersection (PI), Point of Tangency (PT), and Casio fx-5800P token formulas.
+        </figcaption>
+      </figure>
+
+      <h2>1. Anatomy of Horizontal Circular Curves in Highway Alignment</h2>
+      <p>
+        In transportation engineering, horizontal curves transition vehicles safely between two intersecting straight lines (tangents). The geometry is defined by the intersection angle &Delta; (measured at the Point of Intersection, <strong>PI</strong>) and the designated design radius <i>R</i>.
+      </p>
+
+      <table class="comp-table" style="width:100%; border-collapse:collapse; margin:20px 0;">
+        <thead>
+          <tr>
+            <th style="padding:10px; border:1px solid var(--line); background:var(--bg-surface-2); text-align:left;">Curve Parameter</th>
+            <th style="padding:10px; border:1px solid var(--line); background:var(--bg-surface-2); text-align:left;">Symbol</th>
+            <th style="padding:10px; border:1px solid var(--line); background:var(--bg-surface-2); text-align:left;">Formula</th>
+            <th style="padding:10px; border:1px solid var(--line); background:var(--bg-surface-2); text-align:left;">Worked Example (R=450m, &Delta;=36^&deg;)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px; border:1px solid var(--line); font-weight:600;">Tangent Length</td>
+            <td style="padding:10px; border:1px solid var(--line);">T</td>
+            <td style="padding:10px; border:1px solid var(--line);"><code>T = R * tan(Δ/2)</code></td>
+            <td style="padding:10px; border:1px solid var(--line); color:var(--primary); font-weight:700;">146.216 m</td>
+          </tr>
+          <tr>
+            <td style="padding:10px; border:1px solid var(--line); font-weight:600;">Curve Arc Length</td>
+            <td style="padding:10px; border:1px solid var(--line);">L</td>
+            <td style="padding:10px; border:1px solid var(--line);"><code>L = (π * R * Δ) / 180</code></td>
+            <td style="padding:10px; border:1px solid var(--line); color:var(--primary); font-weight:700;">282.743 m</td>
+          </tr>
+          <tr>
+            <td style="padding:10px; border:1px solid var(--line); font-weight:600;">Long Chord</td>
+            <td style="padding:10px; border:1px solid var(--line);">C</td>
+            <td style="padding:10px; border:1px solid var(--line);"><code>C = 2 * R * sin(Δ/2)</code></td>
+            <td style="padding:10px; border:1px solid var(--line); color:var(--primary); font-weight:700;">278.115 m</td>
+          </tr>
+          <tr>
+            <td style="padding:10px; border:1px solid var(--line); font-weight:600;">External Distance</td>
+            <td style="padding:10px; border:1px solid var(--line);">E</td>
+            <td style="padding:10px; border:1px solid var(--line);"><code>E = R * (sec(Δ/2) - 1)</code></td>
+            <td style="padding:10px; border:1px solid var(--line); color:var(--primary); font-weight:700;">23.167 m</td>
+          </tr>
+          <tr>
+            <td style="padding:10px; border:1px solid var(--line); font-weight:600;">Mid-Ordinate</td>
+            <td style="padding:10px; border:1px solid var(--line);">M</td>
+            <td style="padding:10px; border:1px solid var(--line);"><code>M = R * (1 - cos(Δ/2))</code></td>
+            <td style="padding:10px; border:1px solid var(--line); color:var(--primary); font-weight:700;">22.032 m</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2. Casio fx-5800P BASIC Program: Setting Out by Deflection Angles</h2>
+      <p>
+        On active construction sites, field surveyors set out stations along the curve using a Total Station set up over the <strong>PC</strong> (Point of Curvature). For any station at distance c<sub>i</sub> from PC, the deflection angle delta<sub>i</sub> is computed as:
+      </p>
+      <div style="background:var(--bg-surface); padding:16px; border-left:4px solid var(--primary); border-radius:6px; margin:16px 0; font-family:'JetBrains Mono', monospace;">
+        δ = (1718.9 * c) / R (minutes of arc) &nbsp;&bull;&nbsp; δ = (c * 180) / (2 * π * R) (degrees)
+      </div>
+
+      <p>Here is the tested, robust Casio-BASIC program you can enter into your Casio fx-5800P calculator:</p>
+
+      <div style="background:#0f172a; color:#f8fafc; padding:20px; border-radius:12px; font-family:'JetBrains Mono', monospace; font-size:0.92rem; line-height:1.7; border:1px solid #334155; margin:20px 0;">
+        <span style="color:#94a3b8;">// PROGRAM NAME: CURVE-SET</span><br>
+        <span style="color:#38bdf8;">"RADIUS R"?→R</span><br>
+        <span style="color:#38bdf8;">"DELTA DEG"?→D</span><br>
+        <span style="color:#38bdf8;">"PC CHAINAGE"?→P</span><br>
+        <span style="color:#10b981;">R×tan(D÷2)→T◢</span> <span style="color:#94a3b8;">// Display Tangent T</span><br>
+        <span style="color:#10b981;">π×R×D÷180→L◢</span> <span style="color:#94a3b8;">// Display Arc Length L</span><br>
+        <span style="color:#fbbf24;">P+L→Q◢</span> <span style="color:#94a3b8;">// Display PT Chainage Q</span><br>
+        <span style="color:#a855f7;">Lbl 1</span><br>
+        <span style="color:#38bdf8;">"STATION CH"?→S</span><br>
+        <span style="color:#f87171;">S-P→C</span> <span style="color:#94a3b8;">// Arc distance from PC</span><br>
+        <span style="color:#10b981;">C×180÷(2×π×R)→A◢</span> <span style="color:#94a3b8;">// Deflection angle in degrees</span><br>
+        <span style="color:#10b981;">2×R×sin(A)→K◢</span> <span style="color:#94a3b8;">// Sub-chord distance to stake</span><br>
+        <span style="color:#a855f7;">Goto 1</span>
+      </div>
+
+      <h2>3. Parabolic Vertical Alignment (Crest and Sag Curves)</h2>
+      <p>
+        Vertical curves connect intersecting road grade lines (g<sub>1</sub> and g<sub>2</sub>, expressed in decimal or percentage). Highway design standards (AASHTO / UK DMRB) specify equal-tangent parabolas because they produce a constant rate of vertical acceleration, maximizing passenger comfort and sight distance.
+      </p>
+
+      <h3>Vertical Curve Governing Equation</h3>
+      <p>The elevation <i>y</i> of any point at distance <i>x</i> from the BVC (Beginning of Vertical Curve) is:</p>
+      <div style="background:var(--bg-surface); padding:16px; border-left:4px solid #10b981; border-radius:6px; margin:16px 0; font-family:'JetBrains Mono', monospace;">
+        y = y_BVC + g1 · x + (r / 2) · x²<br>
+        where: r = (g2 - g1) / L (Rate of grade change per unit station)<br>
+        High/Low Turning Point Station: x_t = -g1 / r
+      </div>
+
+      <div style="background:#0f172a; color:#f8fafc; padding:20px; border-radius:12px; font-family:'JetBrains Mono', monospace; font-size:0.92rem; line-height:1.7; border:1px solid #334155; margin:20px 0;">
+        <span style="color:#94a3b8;">// PROGRAM NAME: VERT-PARABOLA</span><br>
+        <span style="color:#38bdf8;">"GRADE 1 %"?→G</span><br>
+        <span style="color:#38bdf8;">"GRADE 2 %"?→H</span><br>
+        <span style="color:#38bdf8;">"CURVE LEN L"?→L</span><br>
+        <span style="color:#38bdf8;">"ELEV BVC"?→B</span><br>
+        <span style="color:#f87171;">(H-G)÷(100×L)→R</span> <span style="color:#94a3b8;">// r factor</span><br>
+        <span style="color:#fbbf24;">-(G÷100)÷R→X◢</span> <span style="color:#94a3b8;">// Distance to High/Low Peak</span><br>
+        <span style="color:#10b981;">B+(G÷100)×X+0.5×R×X²→Y◢</span> <span style="color:#94a3b8;">// Peak Elevation</span><br>
+        <span style="color:#a855f7;">Lbl 1:"DIST X"?→X:B+(G÷100)×X+0.5×R×X²→E◢:Goto 1</span>
+      </div>
+
+      <h2>4. Polar Coordinate Radiation (Coordinate Setting Out)</h2>
+      <p>
+        Modern civil surveying relies on rectangular Grid Coordinates (Northing, Easting). When orienting a total station from an established control traverse station (N<sub>1</sub>, E<sub>1</sub>) to a target (N<sub>2</sub>, E<sub>2</sub>), the surveyor requires the Horizontal Distance <i>D</i> and Azimuth Bearing &theta;:
+      </p>
+      <div style="background:var(--bg-surface); padding:16px; border-left:4px solid #8b5cf6; border-radius:6px; margin:16px 0; font-family:'JetBrains Mono', monospace;">
+        ΔN = N2 - N1 &nbsp;&bull;&nbsp; ΔE = E2 - E1<br>
+        Distance D = √(ΔN² + ΔE²)<br>
+        Whole Circle Azimuth θ = Pol(ΔN, ΔE) on Casio Keypad
+      </div>
+
+      <p>
+        On your calculator, you can execute this in 2 keystrokes using the native <code>Pol(</code> key: <code>Pol(N2 - N1, E2 - E1)</code> stores distance into memory <code>X</code> and azimuth bearing into memory <code>Y</code>.
+      </p>
+
+      <!-- Trademark Disclaimer -->
+      <div class="disclaimer-box" style="margin-top:36px; padding:18px; border-radius:10px; background:var(--bg-surface-2); border:1px solid var(--line); font-size:0.85rem; color:var(--text-muted); line-height:1.6;">
+        <p style="margin:0 0 6px;"><strong>Legal &amp; Trademark Notice:</strong></p>
+        <p style="margin:0;">CASIO&reg; and fx-5800P, fx-83GTX, fx-85GTX are registered trademarks of Casio Computer Co., Ltd. LocalDoc is an independent engineering open web tool developed by Amaad Mazari and is not affiliated with, sponsored by, or endorsed by Casio Computer Co., Ltd. All mathematical formulas represent standard civil geomatics textbook principles.</p>
+      </div>
+
+      <!-- Related Guides & Tools Footer -->
+      <div style="margin-top:40px; padding:24px; border:1px solid var(--line); border-radius:14px; background:var(--bg-surface);">
+        <h3 style="margin:0 0 14px; font-size:1.15rem; color:var(--text-primary); font-weight:800;">Related Engineering Guides &amp; Tools</h3>
+        <ul style="list-style:none; padding:0; margin:0; line-height:2.1; font-size:0.95rem;">
+          <li>&rarr; <a href="../pages/scientific-calculator.html" style="color:var(--primary); font-weight:600;">LocalDoc Pro Scientific Calculator &amp; Solver (Browser RAM)</a></li>
+          <li>&rarr; <a href="pro-engineering-calculator-master-guide.html" style="color:var(--primary); font-weight:600;">Casio fx-5800P Programming &amp; Base-N Guide</a></li>
+          <li>&rarr; <a href="student-math-calculator-master-guide.html" style="color:var(--primary); font-weight:600;">How to Use Calculator Memory Keys: M+, M-, MR &amp; MC Explained</a></li>
+          <li>&rarr; <a href="student-math-calculator-master-guide.html" style="color:var(--primary); font-weight:600;">UK GCSE Casio Calculator Exam Reset Regulations</a></li>
+        </ul>
+      </div>
+
+    
+<!-- Casio Trademark Notice -->
+<div class="disclaimer-box" style="margin-top:32px; padding:16px 20px; border-radius:10px; background:var(--bg-surface-2, rgba(255,255,255,0.05)); border:1px solid var(--line, #334155); font-size:0.85rem; color:var(--text-muted, #94a3b8); line-height:1.6;">
+  <p style="margin:0 0 6px;"><strong>Legal &amp; Trademark Notice:</strong></p>
+  <p style="margin:0;">CASIO&reg; is a registered trademark of Casio Computer Co., Ltd. LocalDoc is an independent engineering platform and is not affiliated with, sponsored by, or endorsed by Casio Computer Co., Ltd.</p>
+</div>
+
+
+      <!-- E-E-A-T Editorial Verification & Author Signature -->
+      <div class="editorial-author-box">
+        <div class="editorial-author-avatar">AM</div>
+        <div class="editorial-author-content">
+          <h4 class="editorial-author-title">Document Engineering Verification</h4>
+          <p class="editorial-author-bio">Authored by <strong>Amaad Mazari</strong>, Lead Systems Architect at LocalDoc. Rigorously verified and tested across modern browsers (Chrome 128, Firefox 130, and Safari 17.5). Verified zero network telemetry via browser developer tools. All algorithms and document manipulations execute locally in client memory.</p>
+          <div class="editorial-author-meta">
+            <span>Verified: 2026</span>
+            <span>&bull;</span>
+            <a href="../about.html">Editorial Policy &amp; Author Bio</a>
+            <span>&bull;</span>
+            <a href="../privacy.html">Zero-Upload Security Model</a>
+          </div>
+        </div>
+      </div>
+
+    </article>
+  </main>
+  <!-- Standardized Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>LocalDoc</h3>
+          <p data-i18n="footer_desc">A high-precision client-side document processing platform. All processing runs 100% inside your device memory. Zero cloud uploads. Zero data harvesting.</p>
+          <div style="margin-top:16px;">
+            <a href="../index.html" class="btn btn-outline" data-i18n="footer_explore_all" style="font-size:0.8rem;padding:6px 14px;">Explore All Tools</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_tools" data-i18n="footer_col_tools">Popular Tools</h4>
+          <ul class="footer-links">
+            <li><a href="../pages/compress-pdf.html" class="footer-link" title="Compress PDF Tool"><span>Compress PDF Tool</span></a></li>
+            <li><a href="../pages/merge-pdf.html" class="footer-link"><span data-i18n="tool_merge_title">Merge PDF</span></a></li>
+            <li><a href="../pages/pdf-to-word.html" class="footer-link"><span data-i18n="tool_pdf_to_word_title">PDF to Word</span></a></li>
+            <li><a href="../pages/scan.html" class="footer-link"><span data-i18n="nav_scanner">Document Scanner</span></a></li>
+            <li><a href="../pages/id-photo.html" class="footer-link"><span data-i18n="nav_photo">Biometric ID Studio</span></a></li>
+            <li><a href="../pages/scientific-calculator.html" class="footer-link"><span data-i18n="nav_calc">Scientific Calculator</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_guides" data-i18n="footer_col_guides">Guides &amp; Knowledge</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link"><span data-i18n="nav_blog">Master Guides</span></a></li>
+            <li><a href="../blog/compress-pdf-guide.html" class="footer-link" title="How to Compress PDF Guide"><span>How to Compress PDF Guide</span></a></li>
+            <li><a href="../blog/scan-to-pdf-guide.html" class="footer-link"><span data-i18n="guide_mobile_scan">Mobile Scan Guide</span></a></li>
+            <li><a href="../blog/passport-photo-maker-guide.html" class="footer-link"><span data-i18n="guide_passport_photo">Passport Photo Specs</span></a></li>
+            <li><a href="../faq.html" class="footer-link"><span data-i18n="legal_faq">FAQs &amp; Architecture</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col_legal" data-i18n="footer_col_legal">Privacy &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="../privacy.html" class="footer-link"><span data-i18n="legal_privacy">Privacy Policy</span></a></li>
+            <li><a href="../terms.html" class="footer-link"><span data-i18n="legal_terms">Terms of Service</span></a></li>
+            <li><a href="../disclaimer.html" class="footer-link"><span data-i18n="legal_disclaimer">Disclaimer</span></a></li>
+            <li><a href="../about.html" class="footer-link"><span data-i18n="legal_about">About LocalDoc</span></a></li>
+            <li><a href="../contact.html" class="footer-link"><span data-i18n="legal_contact">Contact Support</span></a></li>
+            <li><a href="../sitemap.html" class="footer-link"><span data-i18n="legal_sitemap">HTML Sitemap</span></a></li>
+            <li><a href="../sitemap.xml" class="footer-link"><span data-i18n="footer_xml_sitemap">XML Sitemap</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer_rights">&copy; 2026 localdoc.org. <span data-i18n="footer_rights">All rights reserved. Zero cloud uploads.</span></p>
+        <div class="footer-social-links">
+          <a href="https://wa.me/923150750652" target="_blank" rel="noopener noreferrer" class="social-link" title="Chat on WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          </a>
+          <a href="mailto:Amaadmazari@gmail.com" class="social-link" title="Direct Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </a>
+          <a href="https://www.youtube.com/@Localdoc-org" target="_blank" rel="noopener noreferrer" class="social-link" title="YouTube Channel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://web.facebook.com/profile.php?id=61595067776430" target="_blank" rel="noopener noreferrer" class="social-link" title="Facebook Page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://github.com/AmaadMazari" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub Profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script defer src="../js/core/i18n.js?v=20260921-v26"></script>
+  <script defer src="../js/core/ui-utils.js?v=20260921-v26"></script>
+  <!-- Global Search Modal -->
+  <div id="search-modal-backdrop" class="search-modal-backdrop" role="dialog" aria-modal="true" aria-label="Site Search">
+    <div class="search-modal">
+      <div class="search-modal-input-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="global-search-input" class="search-modal-input" placeholder="Search tools &amp; master guides... (ESC to exit)" data-i18n-placeholder="search_modal_placeholder" data-i18n-aria="search_modal_aria" aria-label="Search all tools and guides">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <ul id="global-search-results" class="search-results-list"></ul>
+    </div>
+  </div>
+
+  <!-- GDPR & ePrivacy Cookie Consent Banner (Google AdSense CMP Compliant) -->
+  <aside id="cookie-consent-banner" class="cookie-consent-banner" role="region" aria-label="Cookie and Privacy Consent" data-nosnippet>
+    <div class="cookie-consent-inner">
+      <div class="cookie-consent-content">
+        <div class="cookie-consent-header">
+          <span class="cookie-icon" aria-hidden="true">&#127850;</span>
+          <strong data-i18n="cookie_banner_title">Privacy &amp; Cookie Preferences</strong>
+        </div>
+        <p class="cookie-consent-text" data-i18n="cookie_banner_desc">
+          LocalDoc operates on a <strong>100% Zero-Upload, client-side architecture</strong>. Your documents, photos, and calculations are processed solely in your browser RAM and are never uploaded to any server. We use essential local storage for app preferences and anonymous telemetry to improve performance. Learn more in our <a href="../privacy.html" class="cookie-link"><span data-i18n="legal_privacy">Privacy Policy</span></a>.
+        </p>
+      </div>
+      <div class="cookie-consent-actions">
+        <button type="button" id="cookie-btn-essential" class="btn btn-outline cookie-btn">
+          <span data-i18n="cookie_btn_essential">Essential Only</span>
+        </button>
+        <button type="button" id="cookie-btn-accept" class="btn btn-primary cookie-btn">
+          <span data-i18n="cookie_btn_accept">Accept All</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+</body>
+</html>

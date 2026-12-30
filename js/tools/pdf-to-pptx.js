@@ -106,7 +106,7 @@
         for (let i = 0; i < 256; i++) {
           let c = i;
           for (let k = 0; k < 8; k++) {
-            c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+            c = (c & 1)  ?  (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
           }
           LocalZip.CRC_TABLE[i] = c >>> 0;
         }
@@ -142,18 +142,32 @@
   const progressBar = document.getElementById('pptx-progress-bar');
   const progressText = document.getElementById('pptx-progress-text');
   const resultMeta = document.getElementById('pptx-result-meta');
-
   function init() {
     if (typeof pdfjsLib !== 'undefined') {
       pdfjsLib.GlobalWorkerOptions.workerSrc = '../js/lib/pdf.worker.min.js';
     }
     setupEvents();
+    window.handlePptxFile = handleFile;
+    if (fileInput) fileInput._localDocDropHandler = function(files) { if(files && files[0]) handleFile(files[0]); };
   }
 
   function setupEvents() {
     if (!dropZone || !fileInput) return;
+    fileInput.addEventListener('click', (e) => { e.stopPropagation(); });
 
-    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('click', (e) => {
+      if (e.target === fileInput || e.target.closest('input, a, label')) return;
+      fileInput.click();
+    });
+
+    const pptxBrowseBtn = document.getElementById('pptx-browse-btn');
+    if (pptxBrowseBtn) {
+      pptxBrowseBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        fileInput.click();
+      });
+    }
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
       dropZone.classList.add('drag-active');
@@ -171,6 +185,7 @@
       if (e.target.files && e.target.files.length > 0) {
         handleFile(e.target.files[0]);
       }
+      setTimeout(() => { try { fileInput.value = ''; } catch(err) {} }, 150);
     });
 
     // Aspect Ratio options
@@ -201,7 +216,7 @@
     const arrayBuffer = await file.arrayBuffer();
 
     try {
-      pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
       totalPages = pdfDoc.numPages;
 
       fileTitle.textContent = file.name;
@@ -211,6 +226,10 @@
       progressState.style.display = 'none';
       resultState.style.display = 'none';
       activeState.style.display = 'block';
+      activeState.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (typeof UIUtils !== 'undefined' && UIUtils.showToast) {
+        UIUtils.showToast('Loaded ' + file.name + ' into browser RAM', 'info');
+      }
 
       renderSlidePreviews();
     } catch (err) {
@@ -263,7 +282,7 @@
     const zip = new LocalZip();
 
     // 1. Content Types XML
-    let contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    let contentTypesXml = `<-xml version="1.0" encoding="UTF-8" standalone="yes"->
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
@@ -277,7 +296,7 @@
     zip.addFile('[Content_Types].xml', contentTypesXml);
 
     // 2. Top-level Relationships (_rels/.rels)
-    const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    const rootRelsXml = `<-xml version="1.0" encoding="UTF-8" standalone="yes"->
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
 </Relationships>`;
@@ -285,11 +304,11 @@
 
     // 3. Presentation XML & its rels
     // Dimensions in EMUs: 16:9 = 12192000 x 6858000, 4:3 = 9144000 x 6858000
-    const slideW = slideAspect === '4:3' ? 9144000 : 12192000;
+    const slideW = slideAspect === '4:3'  ?  9144000 : 12192000;
     const slideH = 6858000;
 
     let sldIdLst = '';
-    let presRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    let presRelsXml = `<-xml version="1.0" encoding="UTF-8" standalone="yes"->
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`;
 
     for (let i = 1; i <= totalPages; i++) {
@@ -299,14 +318,14 @@
     presRelsXml += `\n</Relationships>`;
     zip.addFile('ppt/_rels/presentation.xml.rels', presRelsXml);
 
-    const presXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    const presXml = `<-xml version="1.0" encoding="UTF-8" standalone="yes"->
 <p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
                 xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
                 xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
   <p:sldMasterIdLst/>
   <p:sldIdLst>${sldIdLst}
   </p:sldIdLst>
-  <p:sldSz cx="${slideW}" cy="${slideH}" type="${slideAspect === '4:3' ? 'screen4x3' : 'screen16x9'}"/>
+  <p:sldSz cx="${slideW}" cy="${slideH}" type="${slideAspect === '4:3'  ?  'screen4x3' : 'screen16x9'}"/>
   <p:notesSz cx="6858000" cy="9144000"/>
 </p:presentation>`;
     zip.addFile('ppt/presentation.xml', presXml);
@@ -336,7 +355,7 @@
       zip.addFile(`ppt/media/image${i}.png`, pngBytes);
 
       // Slide rels
-      const slideRelXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+      const slideRelXml = `<-xml version="1.0" encoding="UTF-8" standalone="yes"->
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image${i}.png"/>
 </Relationships>`;
@@ -361,7 +380,7 @@
       }
 
       // Slide XML
-      const slideXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+      const slideXml = `<-xml version="1.0" encoding="UTF-8" standalone="yes"->
 <p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
        xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
        xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
@@ -429,7 +448,7 @@
     if (!convertedBlob) return;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(convertedBlob);
-    const baseName = currentFile ? currentFile.name.replace(/\.[^/.]+$/, '') : 'presentation';
+    const baseName = currentFile  ?  currentFile.name.replace(/\.[^/.]+$/, '') : 'presentation';
     a.download = `${baseName}.pptx`;
     document.body.appendChild(a);
     a.click();

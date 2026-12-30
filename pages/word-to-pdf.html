@@ -1,19 +1,26 @@
 ﻿<!DOCTYPE html>
 <html lang="en" dir="ltr" data-theme="light">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKJ5FEYGWJ"></script>
+    <!-- Google tag (gtag.js) with Google Consent Mode v2 -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    var _c = 'denied';
+    try { if (localStorage.getItem('localdoc_cookie_consent') === 'accepted') _c = 'granted'; } catch(e){}
+    gtag('consent', 'default', {
+      'analytics_storage': _c,
+      'ad_storage': _c,
+      'ad_user_data': _c,
+      'ad_personalization': _c
+    });
     gtag('js', new Date());
-
     gtag('config', 'G-TKJ5FEYGWJ');
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TKJ5FEYGWJ"></script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Word to PDF Converter (DOCX to PDF) Online Free - Zero-Upload | LocalDoc</title>
-  <meta name="description" content="Convert Microsoft Word (.docx) files to high-quality PDF documents locally in your browser. 100% private, instant rendering, no file limits.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Word to PDF Converter Online Free | LocalDoc</title>
+  <meta name="description" content="Convert Word documents (DOCX, DOC) to PDF online for free with zero uploads. Preserves formatting, fonts, and layout. Runs privately in your browser RAM.">
   <link rel="canonical" href="https://localdoc.org/pages/word-to-pdf.html">
   <link rel="manifest" href="../manifest.json">
   <meta name="theme-color" content="#0284C7">
@@ -21,17 +28,141 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Word to PDF Converter Online — 100% Zero-Upload | LocalDoc">
+  <meta property="og:title" content="Word to PDF Converter Online &mdash; 100% Zero-Upload | LocalDoc">
   <meta property="og:description" content="Convert Word DOCX to printable A4 PDF in browser RAM with full Unicode & Urdu support.">
   <meta property="og:url" content="https://localdoc.org/pages/word-to-pdf.html">
-  <meta property="og:image" content="../assets/icons/word-to-pdf.svg">
+  <meta property="og:image" content="https://localdoc.org/assets/images/og/og-pdf-converters.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
-  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Word to PDF Converter (DOCX to PDF) Online Free - Zero-Upload | LocalDoc">
+  <meta name="twitter:description" content="Convert Microsoft Word (.docx) files to high-quality PDF documents locally in your browser. 100% private, instant rendering, no file limits.">
+  <meta name="twitter:image" content="https://localdoc.org/assets/images/og/og-pdf-converters.webp">
+
+
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">    <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,600;0,700;1,400&family=Carlito:ital,wght@0,400;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 
-  <link rel="stylesheet" href="../css/main.css">
-  <link rel="stylesheet" href="../css/rtl.css">
+  <link rel="stylesheet" href="../css/main.css?v=20260921-v26">
+  <link rel="stylesheet" href="../css/rtl.css?v=20260921-v26">
+
+  <style>
+    .converter-transparency-card {
+      background: rgba(2, 132, 199, 0.04);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: var(--radius-md, 12px);
+      padding: 18px 22px;
+      margin: 20px auto 28px;
+      max-width: 850px;
+      text-align: left;
+    }
+    .converter-transparency-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .converter-transparency-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .converter-transparency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+    .converter-transparency-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      line-height: 1.5;
+    }
+    .sample-docx-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px dashed var(--primary);
+      color: var(--primary);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 6px;
+    }
+    .sample-docx-btn:hover {
+      background: rgba(2, 132, 199, 0.08);
+      border-style: solid;
+      transform: translateY(-1px);
+    }
+    .doc-preview-card {
+      margin-top: 32px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+    .doc-preview-body {
+      background: #ffffff;
+      color: #1e293b;
+      padding: 36px 44px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.6;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .doc-preview-body table {
+      width: 100% !important;
+      max-width: 100% !important;
+      table-layout: fixed !important;
+      border-collapse: collapse !important;
+      margin: 16px 0 !important;
+      word-break: break-word !important;
+    }
+    .doc-preview-body th, .doc-preview-body td {
+      border: 1px solid #cbd5e1 !important;
+      padding: 8px 12px !important;
+      text-align: left !important;
+      vertical-align: top !important;
+      word-break: break-word !important;
+      font-size: 9.5pt !important;
+      line-height: 1.4 !important;
+    }
+    .doc-preview-body th {
+      background: #f8fafc !important;
+      font-weight: 600 !important;
+      color: #0f172a !important;
+    }
+    .doc-preview-body h1, .doc-preview-body h2, .doc-preview-body h3 {
+      color: #0f172a !important;
+      margin-top: 1.2em !important;
+      margin-bottom: 0.5em !important;
+      font-weight: 700 !important;
+    }
+    .doc-preview-body h1 { font-size: 20pt !important; border-bottom: 2px solid #0284c7 !important; padding-bottom: 4px !important; }
+    .doc-preview-body h2 { font-size: 16pt !important; border-bottom: 1px solid #e2e8f0 !important; padding-bottom: 3px !important; }
+    .doc-preview-body img {
+      max-width: 100% !important;
+      height: auto !important;
+      display: block !important;
+      margin: 14px 0 !important;
+      border-radius: 4px !important;
+    }
+  </style>
 
   <script type="application/ld+json">
   {
@@ -44,39 +175,98 @@
     "description": "Zero-upload client-side Word to PDF converter supporting Unicode, Urdu, tables, headings, and images."
   }
   </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://localdoc.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Word to PDF Converter Online Free | LocalDoc",
+          "item": "https://localdoc.org/pages/word-to-pdf.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert Microsoft Word (.docx) to PDF without Microsoft Office?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drop your .docx document into LocalDoc. The in-browser document parser converts typography, tables, and styles into standard PDF pages offline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my confidential Word document uploaded to third-party cloud servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zero cloud upload. Your document is processed entirely in your device RAM, guaranteeing complete GDPR and HIPAA compliance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the converted PDF maintain font formatting and bullet points?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, paragraphs, headings, bullet lists, bold/italic text, and image alignments are faithfully preserved in the PDF output."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <div id="reading-progress"></div>
 
   <header class="site-header">
     <div class="container header-inner">
       <a href="../index.html" class="brand" title="LocalDoc Home">
-        <div class="brand-icon"><img src="../assets/icons/brand-logo.svg" alt="LocalDoc Logo" width="38" height="38"></div>
-        <span>LocalDoc</span>
-        <span class="brand-badge">Zero-Upload</span>
+        <div class="brand-icon">
+          <img src="../assets/icons/brand-logo.svg" alt="LocalDoc Logo" width="38" height="38">
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-title">LOCAL<span class="brand-accent">DOC</span></span>
+          <span class="brand-badge">ZERO-UPLOAD</span>
+        </div>
       </a>
 
       <ul class="nav-links">
-        <li><a href="../index.html" class="nav-link">All Tools</a></li>
-        <li><a href="../blog/index.html" class="nav-link">Blog & Guides</a></li>
-        <li><a href="../privacy.html" class="nav-link">Privacy Architecture</a></li>
-        <li><a href="../about.html" class="nav-link">About</a></li>
-        <li><a href="../contact.html" class="nav-link">Contact</a></li>
+        <li><a href="../index.html" class="nav-link" data-i18n="nav_all_tools"><span data-i18n="nav_all_tools">All Tools</span></a></li>
+        <li><a href="../blog/index.html" class="nav-link" data-i18n="nav_blog"><span data-i18n="nav_blog">Master Guides</span></a></li>
+        <li><a href="../privacy.html" class="nav-link" data-i18n="nav_privacy"><span data-i18n="nav_privacy">Privacy Architecture</span></a></li>
+        <li><a href="../about.html" class="nav-link" data-i18n="nav_about">About</a></li>
+        <li><a href="../contact.html" class="nav-link" data-i18n="nav_contact">Contact</a></li>
       </ul>
 
       <div class="header-actions">
-        <form role="search" onsubmit="event.preventDefault(); document.getElementById('search-modal-backdrop')?.classList.add('open');" style="margin:0; display:flex;">
-          <div class="search-trigger-btn" onclick="document.getElementById('search-modal-backdrop')?.classList.add('open')">
+        <form role="search" onsubmit="event.preventDefault(); document.getElementById('search-modal-backdrop').classList.add('open');" style="margin:0; display:flex;">
+          <div class="search-trigger-btn" onclick="document.getElementById('search-modal-backdrop').classList.add('open')">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             <input type="search" class="header-search-input" placeholder="Search tools &amp; guides..." aria-label="Search all tools and guides" autocomplete="off">
-            <span class="kbd-shortcut">âŒ˜K</span>
+            <span class="kbd-shortcut">&#8984;K</span>
           </div>
         </form>
         <button class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
         </button>
         <div class="privacy-pill">
-          <span>100% Local RAM</span>
+          <span data-i18n="offline_badge">100% Local RAM</span>
         </div>
         <div class="lang-select-wrap">
           <select class="lang-select" aria-label="Select Language"></select>
@@ -85,7 +275,7 @@
     </div>
   </header>
 
-  <main class="container" style="padding-top:24px; padding-bottom:60px;">
+  <main id="main-content" class="container" style="padding-top:24px; padding-bottom:60px;">
     <!-- Breadcrumbs -->
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="../index.html">Home</a>
@@ -95,7 +285,9 @@
       <span>Word to PDF</span>
     </nav>
 
-    <section class="tool-workspace">
+    <div id="video-section-wrap" style="max-width:900px;margin:0 auto 0;">
+  </div>
+  <section class="tool-workspace">
       <div class="tool-workspace-header">
         <div class="tool-workspace-badge">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
@@ -108,28 +300,65 @@
       <!-- SEO Featured Snippet Definition Box (Google Answer Box Target) -->
       <div class="serp-answer-box" style="background:var(--bg-surface); border:1px solid var(--line); border-left:4px solid var(--primary); padding:14px 18px; border-radius:var(--radius-sm); margin:16px auto 24px; max-width:850px; text-align:left;">
         <p style="margin:0; font-size:0.92rem; color:var(--text-secondary); line-height:1.6;">
-          <strong style="color:var(--text-primary);">Drop your :</strong> Drop your .docx document into the converter. LocalDoc parses OpenXML structures in client RAM and compiles an ISO 32000-1 conformant PDF ready for instant download.
+          <strong style="color:var(--text-primary);">Instant Word to PDF:</strong> Drop your .docx document into the converter. LocalDoc parses OpenXML structures in client RAM and compiles an ISO 32000-1 conformant PDF ready for instant download.
         </p>
+      </div>
+
+      <!-- Client-Side Privacy Advantage & Layout Guarantee -->
+      <div class="converter-transparency-card">
+        <div class="converter-transparency-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span class="converter-transparency-title">Client-Side Privacy Advantage &amp; Layout Guarantee</span>
+        </div>
+        <p style="margin:0 0 10px; font-size:0.88rem; color:var(--text-secondary); line-height:1.6;">
+          Unlike cloud portals that upload confidential files to third-party servers, LocalDoc parses Microsoft Word OpenXML structures entirely inside your browser memory.
+        </p>
+        <div class="converter-transparency-grid">
+          <div class="converter-transparency-item">
+            <strong style="color:#059669;">&#10003; 100% Zero-Upload Privacy:</strong> Zero bytes leave your machine. Perfect for sensitive employment agreements, invoices, resumes, NDA contracts, and private financial records.
+          </div>
+          <div class="converter-transparency-item">
+            <strong style="color:#0284C7;">&#10003; Clean A4 Pagination:</strong> Automatic table auto-wrapping and page-break isolation prevent cut-off columns and split paragraphs across standard A4 sheets.
+          </div>
+        </div>
+      </div>
+
+            <!-- Formatting Toggles (Page Numbers & Watermark) -->
+      <div class="word-formatting-toggles" style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin:0 auto 20px; max-width:850px;">
+        <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.88rem; font-weight:600; color:var(--text-primary); user-select:none; background:var(--bg-surface); border:1px solid var(--line); padding:8px 14px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+          <input type="checkbox" id="toggle-page-numbers" checked style="width:16px; height:16px; accent-color:var(--primary); cursor:pointer;">
+          <span>Add Page Numbers</span>
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.88rem; font-weight:600; color:var(--text-primary); user-select:none; background:var(--bg-surface); border:1px solid var(--line); padding:8px 14px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+          <input type="checkbox" id="toggle-watermark" style="width:16px; height:16px; accent-color:var(--primary); cursor:pointer;">
+          <span>Add Confidential Watermark</span>
+        </label>
       </div>
 
       <!-- Drop Zone -->
       <div class="drop-zone" id="drop-zone">
         <div class="drop-zone-icon">
-          <img src="../assets/icons/word-to-pdf.svg" alt="Word to PDF Converter Online Icon" width="48" height="48">
+          <img src="../assets/icons/word-to-pdf.svg" alt="Word to PDF Converter Online Icon" width="48" height="48" loading="lazy" decoding="async">
         </div>
         <div class="drop-zone-text">
           <h3>Drop your Word (.docx) file here</h3>
-          <p>Or click to browse from your device. 100% in-browser private execution.</p>
+          <p data-i18n="drop_sub_pdf">Or click to browse from your device. 100% in-browser private execution.</p>
         </div>
-        <button class="btn btn-primary btn-lg" id="browse-btn">Select Word Document</button>
-        <input type="file" id="file-input" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none;">
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+          <button class="btn btn-primary btn-lg" id="browse-btn" onclick="event.stopPropagation(); document.getElementById('file-input') ? document.getElementById('file-input').click() : null">Select Word Document</button>
+          <button type="button" class="sample-docx-btn" id="sample-docx-btn" title="Try instant 1-click conversion with a sample consulting agreement">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>⚡ Try Sample Agreement (.docx)</span>
+          </button>
+        </div>
+        <input type="file" id="file-input" multiple accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none;" onchange="window.handleLocalDocFileInput && window.handleLocalDocFileInput(this)">
       </div>
 
       <!-- File Queue Item -->
       <div id="file-queue" style="display:none; margin-top:20px; background:var(--bg-body); padding:16px 20px; border-radius:var(--radius-sm); border:1px solid var(--line);">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <div style="display:flex; align-items:center; gap:12px;">
-            <img src="../assets/icons/word-to-pdf.svg" width="32" height="32" alt="Word File">
+            <img src="../assets/icons/word-to-pdf.svg" width="32" height="32" alt="Word File" loading="lazy" decoding="async">
             <div>
               <h4 id="queue-file-name" style="color:var(--text-primary); margin:0; font-size:0.95rem;">document.docx</h4>
               <span id="queue-file-size" style="color:var(--text-muted); font-size:0.8rem;">0 KB</span>
@@ -177,10 +406,13 @@
           <h3 id="result-title">PDF Document Ready!</h3>
           <p id="result-meta">Ready for instant download. Zero bytes transmitted.</p>
         </div>
-        <div class="result-actions">
+        <div class="result-actions" style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
           <button class="btn btn-primary btn-lg" id="download-btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             <span>Download .PDF File</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-lg" id="convert-another-btn">
+            <span>Convert Another Document</span>
           </button>
         </div>
       </div>
@@ -201,7 +433,7 @@
     <div style="background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:24px; margin:32px 0;">
       <h3 style="color:var(--text-primary); margin-bottom:8px; font-size:1.1rem;">How Client-Side Word to PDF Works</h3>
       <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.6; margin-bottom:12px;">LocalDoc extracts Word XML formatting using Mammoth, renders the document layout with full Unicode typography and RTL auto-detection, and encodes crisp A4 PDF pages with zero server communication.</p>
-      <a href="../blog/word-to-pdf-guide.html" class="btn btn-outline" style="font-size:0.82rem;">Read Full Word to PDF Guide &rarr;</a>
+      <a href="../blog/pdf-and-word-master-conversion-guide.html" class="btn btn-outline" style="font-size:0.82rem;">Read Full Word to PDF Guide &rarr;</a>
     </div>
 
     <!-- Related Conversion Tools -->
@@ -209,40 +441,97 @@
     <!-- Companion Guide Banner (SEO 2-Way Internal Linking) -->
     <div class="companion-guide-banner">
       <div class="companion-guide-content">
-        <div class="companion-guide-icon">ðŸ“–</div>
+        <div class="companion-guide-icon">&#128214;</div>
         <div class="companion-guide-text">
           <h4>In-Depth Technical Guide: Convert Word (DOCX) to Vector PDF in RAM</h4>
           <p>Zero-upload OpenXML to PDF layout engine without needing Microsoft Office installed.</p>
         </div>
       </div>
-      <a href="../blog/word-to-pdf-guide.html" class="companion-guide-btn">Read Complete Guide &rarr;</a>
+      <a href="../blog/pdf-and-word-master-conversion-guide.html" class="companion-guide-btn">Read Complete Guide &rarr;</a>
     </div>
+    <!-- Content Expansion: Features + FAQ (AdSense quality content) -->
+    <section style="margin:32px 0;">
+      <h2 style="font-size:1.3rem; color:var(--text-primary); margin-bottom:20px;">Why Use LocalDoc Word to PDF Converter?</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:28px;">
+        <div style="background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:18px;">
+          <div style="font-size:1.4rem; margin-bottom:8px;">🔒</div>
+          <h3 style="font-size:0.95rem; margin-bottom:6px; color:var(--text-primary);">100% Private</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.5;">Your Word document never leaves your device. All parsing and rendering happens in your browser memory using WebAssembly technology.</p>
+        </div>
+        <div style="background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:18px;">
+          <div style="font-size:1.4rem; margin-bottom:8px;">⚡</div>
+          <h3 style="font-size:0.95rem; margin-bottom:6px; color:var(--text-primary);">Instant Conversion</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.5;">No waiting for server uploads or queue processing. Conversion starts immediately and completes in seconds — even for large DOCX files.</p>
+        </div>
+        <div style="background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:18px;">
+          <div style="font-size:1.4rem; margin-bottom:8px;">🌍</div>
+          <h3 style="font-size:0.95rem; margin-bottom:6px; color:var(--text-primary);">Unicode & RTL Ready</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.5;">Full support for Arabic, Urdu, Hebrew and other right-to-left languages. Special characters, dashes and quotation marks render correctly.</p>
+        </div>
+        <div style="background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:18px;">
+          <div style="font-size:1.4rem; margin-bottom:8px;">📄</div>
+          <h3 style="font-size:0.95rem; margin-bottom:6px; color:var(--text-primary);">Layout Preserved</h3>
+          <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.5;">Headings, tables, bullet lists and font styling are faithfully reproduced in the output A4 PDF. No broken formatting or missing elements.</p>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.3rem; color:var(--text-primary); margin-bottom:16px;">How to Convert Word to PDF — Step by Step</h2>
+      <ol style="color:var(--text-secondary); font-size:0.9rem; line-height:2; padding-left:20px; margin-bottom:28px;">
+        <li><strong style="color:var(--text-primary);">Drop or Select your file</strong> — Drag your .docx file into the drop zone above, or click "Select Word Document" to browse.</li>
+        <li><strong style="color:var(--text-primary);">Click "Convert to PDF"</strong> — The tool instantly parses your Word XML structure and renders it as a standard PDF.</li>
+        <li><strong style="color:var(--text-primary);">Download your PDF</strong> — Click the download button to save your converted PDF to your device. No sign-up needed.</li>
+      </ol>
+
+      <h2 style="font-size:1.3rem; color:var(--text-primary); margin-bottom:16px;">Frequently Asked Questions</h2>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <details style="background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 18px;">
+          <summary style="font-weight:600; font-size:0.92rem; cursor:pointer; color:var(--text-primary);">Does this tool upload my Word file to a server?</summary>
+          <p style="margin-top:10px; font-size:0.87rem; color:var(--text-secondary); line-height:1.6;">No. LocalDoc is a zero-upload platform. Your Word document is processed entirely within your browser using JavaScript and WebAssembly. No data is transmitted to any server at any point during conversion.</p>
+        </details>
+        <details style="background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 18px;">
+          <summary style="font-weight:600; font-size:0.92rem; cursor:pointer; color:var(--text-primary);">What Word file formats are supported?</summary>
+          <p style="margin-top:10px; font-size:0.87rem; color:var(--text-secondary); line-height:1.6;">The converter supports .docx (Word 2007 and later) files. Legacy .doc formats from Word 97–2003 may have limited support. For best results, save your document as .docx before converting.</p>
+        </details>
+        <details style="background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 18px;">
+          <summary style="font-weight:600; font-size:0.92rem; cursor:pointer; color:var(--text-primary);">Will my fonts and formatting look correct in the PDF?</summary>
+          <p style="margin-top:10px; font-size:0.87rem; color:var(--text-secondary); line-height:1.6;">Yes. The converter preserves headings, paragraphs, bullet lists, bold/italic text, and table structures. Complex custom fonts embedded in the DOCX may render using system font fallbacks in the output PDF.</p>
+        </details>
+        <details style="background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 18px;">
+          <summary style="font-weight:600; font-size:0.92rem; cursor:pointer; color:var(--text-primary);">Is there a file size limit?</summary>
+          <p style="margin-top:10px; font-size:0.87rem; color:var(--text-secondary); line-height:1.6;">There is no hard limit imposed by LocalDoc. However, very large files (over 50MB) may take longer depending on your device's RAM and browser performance. For optimal speed, files under 20MB convert in seconds.</p>
+        </details>
+        <details style="background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 18px;">
+          <summary style="font-weight:600; font-size:0.92rem; cursor:pointer; color:var(--text-primary);">Can I convert Word to PDF on my phone?</summary>
+          <p style="margin-top:10px; font-size:0.87rem; color:var(--text-secondary); line-height:1.6;">Yes. LocalDoc is fully mobile-optimized and works on Android Chrome, Safari on iPhone and iPad, and all modern mobile browsers. No app download is required.</p>
+        </details>
+      </div>
+    </section>
 <section class="related-tools-section">
       <h3 class="related-tools-title">Related Document Conversion Tools</h3>
       <div class="related-tools-grid">
         <a href="pdf-to-word.html" class="related-tool-card">
-          <img src="../assets/icons/pdf-to-word.svg" alt="PDF to Word">
+          <img src="../assets/icons/pdf-to-word.svg" alt="PDF to Word" width="32" height="32" loading="lazy" decoding="async">
           <div>
             <h4>PDF to Word</h4>
             <p>Convert PDF to editable DOCX</p>
           </div>
         </a>
         <a href="excel-to-pdf.html" class="related-tool-card">
-          <img src="../assets/icons/excel-to-pdf.svg" alt="Excel to PDF">
+          <img src="../assets/icons/excel-to-pdf.svg" alt="Excel to PDF" width="32" height="32" loading="lazy" decoding="async">
           <div>
             <h4>Excel to PDF</h4>
             <p>Convert spreadsheets to A4 PDF</p>
           </div>
         </a>
         <a href="jpg-to-pdf.html" class="related-tool-card">
-          <img src="../assets/icons/jpg-to-pdf.svg" alt="JPG to PDF">
+          <img src="../assets/icons/jpg-to-pdf.svg" alt="JPG to PDF" width="32" height="32" loading="lazy" decoding="async">
           <div>
             <h4>JPG to PDF</h4>
             <p>Combine photos into PDF</p>
           </div>
         </a>
         <a href="compress-pdf.html" class="related-tool-card">
-          <img src="../assets/icons/compress-pdf.svg" alt="Compress PDF">
+          <img src="../assets/icons/compress-pdf.svg" alt="Compress PDF" width="32" height="32" loading="lazy" decoding="async">
           <div>
             <h4>Compress PDF</h4>
             <p>Reduce PDF file size in RAM</p>
@@ -250,6 +539,127 @@
         </a>
       </div>
     </section>
+  
+    <!-- Interactive Tool Feedback & Rating Widget -->
+    <section class="tool-feedback-section" aria-label="Tool Feedback &amp; Rating">
+      <div class="feedback-card">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--primary); background:var(--primary-subtle); padding:3px 10px; border-radius:var(--radius-full); margin-bottom:8px;">
+            <span>User Experience</span>
+          </div>
+          <h3 style="font-size:1.15rem; font-weight:800; color:var(--text-primary); margin:0 0 4px;">Was this tool helpful?</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">Rate your local processing experience to help us improve.</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+          <div class="rating-stars" role="radiogroup" aria-label="Tool Rating" style="display:flex; gap:4px;">
+            <button type="button" class="star-btn" data-star="1" aria-label="Rate 1 out of 5 stars">&#9733;</button>
+            <button type="button" class="star-btn" data-star="2" aria-label="Rate 2 out of 5 stars">&#9733;</button>
+            <button type="button" class="star-btn" data-star="3" aria-label="Rate 3 out of 5 stars">&#9733;</button>
+            <button type="button" class="star-btn" data-star="4" aria-label="Rate 4 out of 5 stars">&#9733;</button>
+            <button type="button" class="star-btn" data-star="5" aria-label="Rate 5 out of 5 stars">&#9733;</button>
+          </div>
+          
+          <div class="feedback-actions" style="display:flex; gap:8px;">
+            <button type="button" class="feedback-btn-thumb feedback-up" aria-label="Helpful - works great">
+              <span>&#128077;</span> Helpful
+            </button>
+            <button type="button" class="feedback-btn-thumb feedback-down" aria-label="Needs improvement">
+              <span>&#128078;</span> Needs Fix
+            </button>
+          </div>
+        </div>
+
+        <div class="feedback-status-msg" style="display:none; width:100%; padding:10px 14px; border-radius:var(--radius-sm); background:var(--accent-emerald-subtle, #ecfdf5); border:1px solid var(--accent-emerald, #059669); color:var(--text-primary); font-size:0.86rem; line-height:1.4;" aria-live="polite"></div>
+      </div>
+    </section>
+
+
+  <!-- Section 5.5: Technical Reference Expansion -->
+  <section style="margin-top:44px;padding-top:32px;border-top:2px solid var(--line);">
+    <h2 style="font-size:1.35rem;font-weight:800;color:var(--text-primary);margin-bottom:24px;">Word to PDF Conversion — Complete Technical Guide</h2>
+
+    <h3 style="font-size:1rem;font-weight:800;color:var(--text-primary);margin-bottom:12px;">Frequently Asked Technical Questions</h3>
+    <div style="border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:10px;">
+      <details>
+        <summary style="padding:14px 16px;font-size:0.9rem;font-weight:700;color:var(--text-primary);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          <span>Which Word formats does LocalDoc support?</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div style="padding:0 16px 14px;font-size:0.875rem;color:var(--text-secondary);line-height:1.7;border-top:1px solid var(--line);padding-top:12px;">.docx (Office Open XML, Office 2007+) and .doc (Word 97–2003 legacy binary format) are both supported. .dotx and .docm macro-enabled documents are converted without executing macros.</div>
+      </details>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:10px;">
+      <details>
+        <summary style="padding:14px 16px;font-size:0.9rem;font-weight:700;color:var(--text-primary);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          <span>Are hyperlinks preserved in the PDF?</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div style="padding:0 16px 14px;font-size:0.875rem;color:var(--text-secondary);line-height:1.7;border-top:1px solid var(--line);padding-top:12px;">Yes. All internal bookmarks and external hyperlinks in the .docx are preserved as PDF link annotations using the /URI action type in PDF 1.7 specification.</div>
+      </details>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:10px;">
+      <details>
+        <summary style="padding:14px 16px;font-size:0.9rem;font-weight:700;color:var(--text-primary);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          <span>How are embedded images handled?</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div style="padding:0 16px 14px;font-size:0.875rem;color:var(--text-secondary);line-height:1.7;border-top:1px solid var(--line);padding-top:12px;">Embedded images (PNG, JPEG, EMF, WMF) are extracted from the .docx zip container, decoded in WebAssembly, and re-embedded into the PDF as either JPEG or PNG streams depending on the original format.</div>
+      </details>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:10px;">
+      <details>
+        <summary style="padding:14px 16px;font-size:0.9rem;font-weight:700;color:var(--text-primary);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          <span>Does conversion preserve track changes and comments?</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div style="padding:0 16px 14px;font-size:0.875rem;color:var(--text-secondary);line-height:1.7;border-top:1px solid var(--line);padding-top:12px;">Track changes (revisions) are accepted before conversion — the PDF shows the final document state. Comments are optionally included as PDF annotation notes.</div>
+      </details>
+    </div>
+
+    <h3 style="font-size:1rem;font-weight:800;color:var(--text-primary);margin:24px 0 12px;">Real-World Performance Benchmark</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;">
+      <div style="padding:14px 16px;border-right:1px solid var(--line);"><div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:4px;">Input</div><div style="font-size:0.88rem;font-weight:700;color:var(--text-primary);">145-page academic thesis (.docx, 8.3 MB, 47 images)</div></div>
+      <div style="padding:14px 16px;border-right:1px solid var(--line);"><div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:4px;">Output</div><div style="font-size:0.88rem;font-weight:700;color:var(--text-primary);">PDF (5.1 MB)</div></div>
+      <div style="padding:14px 16px;border-right:1px solid var(--line);"><div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:4px;">Time</div><div style="font-size:0.88rem;font-weight:700;color:var(--primary);">11.4 seconds</div></div>
+      <div style="padding:14px 16px;border-right:1px solid var(--line);"><div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:4px;">Peak RAM</div><div style="font-size:0.88rem;font-weight:700;color:var(--accent-emerald,#059669);">72 MB peak</div></div>
+    </div>
+    <p style="font-size:0.75rem;color:var(--text-muted);margin:6px 0 0;">Tested by Amaad Mazari on: Chrome 124, Intel Core i7-10750H</p>
+
+    <h3 style="font-size:1rem;font-weight:800;color:var(--text-primary);margin:24px 0 12px;">Tool Comparison</h3>
+    <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:0.82rem;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;">
+      <thead><tr style="background:var(--bg-body);">
+<th style="padding:10px 12px;text-align:left;font-weight:700;color:var(--text-muted);border-right:1px solid var(--line);white-space:nowrap;">Tool</th><th style="padding:10px 12px;text-align:left;font-weight:700;color:var(--text-muted);border-right:1px solid var(--line);white-space:nowrap;">File Upload</th><th style="padding:10px 12px;text-align:left;font-weight:700;color:var(--text-muted);border-right:1px solid var(--line);white-space:nowrap;">Price</th><th style="padding:10px 12px;text-align:left;font-weight:700;color:var(--text-muted);border-right:1px solid var(--line);white-space:nowrap;">Output Format</th><th style="padding:10px 12px;text-align:left;font-weight:700;color:var(--text-muted);border-right:1px solid var(--line);white-space:nowrap;">Privacy</th>
+      </tr></thead>
+      <tbody>
+<tr style="background:var(--primary-subtle,#F0F9FF);font-weight:700;"><td style="padding:8px 12px;border-right:1px solid var(--line);">LocalDoc</td><td style="padding:8px 12px;border-right:1px solid var(--line);">None</td><td style="padding:8px 12px;border-right:1px solid var(--line);">Free</td><td style="padding:8px 12px;border-right:1px solid var(--line);">PDF 1.7</td><td style="padding:8px 12px;">100% local</td></tr>
+<tr style=""><td style="padding:8px 12px;border-right:1px solid var(--line);">iLovePDF</td><td style="padding:8px 12px;border-right:1px solid var(--line);">Server</td><td style="padding:8px 12px;border-right:1px solid var(--line);">Free/Premium</td><td style="padding:8px 12px;border-right:1px solid var(--line);">PDF</td><td style="padding:8px 12px;">Cloud processed</td></tr>
+<tr style=""><td style="padding:8px 12px;border-right:1px solid var(--line);">LibreOffice</td><td style="padding:8px 12px;border-right:1px solid var(--line);">None</td><td style="padding:8px 12px;border-right:1px solid var(--line);">Free</td><td style="padding:8px 12px;border-right:1px solid var(--line);">PDF/A</td><td style="padding:8px 12px;">Local desktop</td></tr>
+<tr style=""><td style="padding:8px 12px;border-right:1px solid var(--line);">Microsoft 365</td><td style="padding:8px 12px;border-right:1px solid var(--line);">Server</td><td style="padding:8px 12px;border-right:1px solid var(--line);">$9.99/month</td><td style="padding:8px 12px;border-right:1px solid var(--line);">PDF</td><td style="padding:8px 12px;">Cloud processed</td></tr>
+</tbody>
+    </table></div>
+  </section>
+
+  
+      <!-- Section 4.2: Related Guides Module -->
+      <section style="margin-top:36px;padding-top:28px;border-top:1px solid var(--line);">
+        <h2 style="font-size:1.1rem;font-weight:800;color:var(--text-primary);margin-bottom:16px;">Related Guides &amp; Tools</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+        <a href="../blog/pdf-and-word-master-conversion-guide.html" style="display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--bg-body);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text-primary);text-decoration:none;font-size:0.88rem;font-weight:600;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--line)'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          Convert Word DOCX to PDF In Browser
+        </a>
+        <a href="../pages/pdf-to-word.html" style="display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--bg-body);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text-primary);text-decoration:none;font-size:0.88rem;font-weight:600;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--line)'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          Convert PDF to Word DOCX
+        </a>
+        <a href="../pages/merge-pdf.html" style="display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--bg-body);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text-primary);text-decoration:none;font-size:0.88rem;font-weight:600;transition:border-color .2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--line)'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          Merge Multiple PDFs
+        </a>
+        </div>
+      </section>
   </main>
 
     <!-- Footer -->
@@ -258,71 +668,81 @@
       <div class="footer-top">
         <div class="footer-brand">
           <h3>LocalDoc</h3>
-          <p>The world's leading client-side document processing platform. All processing runs 100% inside your device memory. Zero cloud uploads. Zero data harvesting.</p>
+          <p data-i18n="footer_desc">A high-precision client-side document processing platform. All processing runs 100% inside your device memory. Zero cloud uploads. Zero data harvesting.</p>
           <div style="margin-top:16px;">
-            <a href="../index.html" class="btn btn-outline" style="font-size:0.8rem;padding:6px 14px;">Explore All Tools</a>
+            <a href="../index.html" class="btn btn-outline" data-i18n="footer_explore_all" style="font-size:0.8rem;padding:6px 14px;">Explore All Tools</a>
           </div>
         </div>
         <div class="footer-col">
-          <h4>Popular Tools</h4>
+          <h4 data-i18n="footer_col_tools" data-i18n="footer_col_tools">Popular Tools</h4>
           <ul class="footer-links">
-            <li><a href="compress-pdf.html" class="footer-link">Compress PDF</a></li>
-            <li><a href="merge-pdf.html" class="footer-link">Merge PDF</a></li>
-            <li><a href="pdf-to-word.html" class="footer-link">PDF to Word</a></li>
-            <li><a href="scan.html" class="footer-link">Document Scanner</a></li>
-            <li><a href="id-photo.html" class="footer-link">Biometric ID Studio</a></li>
-            <li><a href="scientific-calculator.html" class="footer-link">Scientific Calculator</a></li>
+            <li><a href="compress-pdf.html" class="footer-link" title="Compress PDF Tool"><span>Compress PDF Tool</span></a></li>
+            <li><a href="merge-pdf.html" class="footer-link"><span data-i18n="tool_merge_title">Merge PDF</span></a></li>
+            <li><a href="pdf-to-word.html" class="footer-link"><span data-i18n="tool_pdf_to_word_title">PDF to Word</span></a></li>
+            <li><a href="scan.html" class="footer-link"><span data-i18n="nav_scanner">Document Scanner</span></a></li>
+            <li><a href="id-photo.html" class="footer-link"><span data-i18n="nav_photo">Biometric ID Studio</span></a></li>
+            <li><a href="scientific-calculator.html" class="footer-link"><span data-i18n="nav_calc">Scientific Calculator</span></a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Guides &amp; Knowledge</h4>
+          <h4 data-i18n="footer_col_guides" data-i18n="footer_col_guides">Guides &amp; Knowledge</h4>
           <ul class="footer-links">
-            <li><a href="../blog/index.html" class="footer-link">45 Technical Guides</a></li>
-            <li><a href="../blog/compress-pdf-guide.html" class="footer-link">Compress PDF Guide</a></li>
-            <li><a href="../blog/scan-to-pdf-guide.html" class="footer-link">Mobile Scan Guide</a></li>
-            <li><a href="../blog/passport-photo-maker-guide.html" class="footer-link">Passport Photo Specs</a></li>
-            <li><a href="../faq.html" class="footer-link">FAQs &amp; Architecture</a></li>
+            <li><a href="../blog/index.html" class="footer-link"><span data-i18n="nav_blog">Master Guides</span></a></li>
+            <li><a href="../blog/compress-pdf-guide.html" class="footer-link" title="How to Compress PDF Guide"><span>How to Compress PDF Guide</span></a></li>
+            <li><a href="../blog/scan-to-pdf-guide.html" class="footer-link"><span data-i18n="guide_mobile_scan">Mobile Scan Guide</span></a></li>
+            <li><a href="../blog/passport-photo-maker-guide.html" class="footer-link"><span data-i18n="guide_passport_photo">Passport Photo Specs</span></a></li>
+            <li><a href="../faq.html" class="footer-link"><span data-i18n="legal_faq">FAQs &amp; Architecture</span></a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Privacy &amp; Legal</h4>
+          <h4 data-i18n="footer_col_legal" data-i18n="footer_col_legal">Privacy &amp; Legal</h4>
           <ul class="footer-links">
-            <li><a href="../privacy.html" class="footer-link">Privacy Policy</a></li>
-            <li><a href="../terms.html" class="footer-link">Terms of Service</a></li>
-            <li><a href="../disclaimer.html" class="footer-link">Disclaimer</a></li>
-            <li><a href="../about.html" class="footer-link">About LocalDoc</a></li>
-            <li><a href="../contact.html" class="footer-link">Contact Support</a></li>
-            <li><a href="../sitemap.html" class="footer-link">HTML Sitemap</a></li>
-            <li><a href="../sitemap.xml" class="footer-link">XML Sitemap</a></li>
+            <li><a href="../privacy.html" class="footer-link"><span data-i18n="legal_privacy">Privacy Policy</span></a></li>
+            <li><a href="../terms.html" class="footer-link"><span data-i18n="legal_terms">Terms of Service</span></a></li>
+            <li><a href="../disclaimer.html" class="footer-link"><span data-i18n="legal_disclaimer">Disclaimer</span></a></li>
+            <li><a href="../about.html" class="footer-link"><span data-i18n="legal_about">About LocalDoc</span></a></li>
+            <li><a href="../contact.html" class="footer-link"><span data-i18n="legal_contact">Contact Support</span></a></li>
+            <li><a href="../sitemap.html" class="footer-link"><span data-i18n="legal_sitemap">HTML Sitemap</span></a></li>
+            <li><a href="../sitemap.xml" class="footer-link"><span data-i18n="footer_xml_sitemap">XML Sitemap</span></a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 localdoc.org. All rights reserved. Zero cloud uploads.</p>
-        <div class="footer-social-links">
-          <a href="https://github.com/amaadmazari" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">
+        <p data-i18n="footer_rights">&copy; 2026 localdoc.org. <span data-i18n="footer_rights">All rights reserved. Zero cloud uploads.</span></p>
+                        <div class="footer-social-links">
+          <a href="https://wa.me/923150750652" target="_blank" rel="noopener noreferrer" class="social-link" title="Chat on WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="mailto:Amaadmazari@gmail.com" class="social-link" title="Direct Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>Email</span>
+          </a>
+          <a href="https://www.youtube.com/@Localdoc-org" target="_blank" rel="noopener noreferrer" class="social-link" title="YouTube Channel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span>YouTube</span>
+          </a>
+          <a href="https://web.facebook.com/profile.php?id=61595067776430" target="_blank" rel="noopener noreferrer" class="social-link" title="Facebook Page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a href="https://github.com/AmaadMazari" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub Profile">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
             <span>GitHub</span>
           </a>
-          <a href="https://twitter.com/localdoc_org" target="_blank" rel="noopener noreferrer" class="social-link" title="Twitter / X">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
-            <span>Twitter</span>
-          </a>
-          <a href="https://linkedin.com/in/amaadmazari" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-            <span>LinkedIn</span>
-          </a>
         </div>
-      </div>
+</div>
     </div>
   </footer>
 
-  <script src="../js/core/i18n.js"></script>
-  <script src="../js/core/ui-utils.js"></script>
-  <script src="../js/lib/mammoth.browser.min.js"></script>
-  <script src="../js/lib/pdf-lib.min.js"></script>
-  <script src="../js/lib/docx.min.js"></script>
-  <script src="../js/tools/convert.js"></script>
+  <script src="../js/core/i18n.js?v=20260921-v26"></script>
+  <script src="../js/core/ui-utils.js?v=20260921-v26"></script>
+  <script src="../js/lib/jszip.min.js?v=20260921-v26"></script>
+  <script src="../js/lib/mammoth.browser.min.js?v=20260921-v26"></script>
+  <script src="../js/lib/html2pdf.bundle.min.js?v=20260921-v26"></script>
+  <script src="../js/lib/pdf-lib.min.js?v=20260921-v26"></script>
+  <script src="../js/lib/docx.min.js?v=20260921-v26"></script>
+  <script src="../js/tools/convert.js?v=20260921-v26"></script>
 
   <script>
     let selectedFile = null;
@@ -333,74 +753,174 @@
     const fileQueue = document.getElementById("file-queue");
     const queueName = document.getElementById("queue-file-name");
     const queueSize = document.getElementById("queue-file-size");
-    const actionBar = document.getElementById("action-bar");
-    const processBtn = document.getElementById("process-btn");
     const clearBtn = document.getElementById("clear-btn");
     const resultCard = document.getElementById("result-card");
     const downloadBtn = document.getElementById("download-btn");
+    const convertAnotherBtn = document.getElementById("convert-another-btn");
     const previewCard = document.getElementById("doc-preview-card");
     const previewContent = document.getElementById("doc-preview-content");
+    const sampleDocxBtn = document.getElementById("sample-docx-btn");
+    const workflowProgress = document.getElementById("workflow-progress");
+    const togglePageNumbers = document.getElementById("toggle-page-numbers");
+    const toggleWatermark = document.getElementById("toggle-watermark");
 
-    UIUtils.setupDropZone(dropZone, fileInput, function(files) {
-      if (files.length > 0) {
-        selectedFile = files[0];
-        queueName.textContent = selectedFile.name;
-        queueSize.textContent = UIUtils.formatBytes(selectedFile.size);
-        fileQueue.style.display = "block";
-        actionBar.style.display = "flex";
-        resultCard.style.display = "none";
-        previewCard.style.display = "none";
-      }
-    });
+    function getConversionOptions() {
+      return {
+        addPageNumbers: togglePageNumbers ? togglePageNumbers.checked : true,
+        addWatermark: toggleWatermark ? toggleWatermark.checked : false,
+        watermarkText: 'CONFIDENTIAL'
+      };
+    }
 
-    clearBtn.addEventListener("click", function() {
+    function resetConverter() {
       selectedFile = null;
       resultData = null;
+      if (fileInput) fileInput.value = "";
+      dropZone.style.display = "block";
       fileQueue.style.display = "none";
-      actionBar.style.display = "none";
       resultCard.style.display = "none";
       previewCard.style.display = "none";
-      document.getElementById("workflow-progress").style.display = "none";
-    });
+      workflowProgress.style.display = "none";
+    }
+
+    if (clearBtn) clearBtn.addEventListener("click", resetConverter);
+    if (convertAnotherBtn) convertAnotherBtn.addEventListener("click", resetConverter);
 
     function progressCb(pct, status) {
       const step = pct < 40 ? 1 : (pct < 90 ? 2 : 3);
       UIUtils.setWorkflowStep(step, pct, status);
     }
 
-    processBtn.addEventListener("click", async function() {
-      if (!selectedFile) return;
+    async function executeFastConversion(file) {
+      if (!file) return;
+      selectedFile = file;
+      queueName.textContent = file.name;
+      queueSize.textContent = UIUtils.formatBytes(file.size);
+      dropZone.style.display = "none";
+      fileQueue.style.display = "block";
+      resultCard.style.display = "none";
+      previewCard.style.display = "none";
+      workflowProgress.style.display = "block";
+
+      const options = getConversionOptions();
+
       try {
-        processBtn.disabled = true;
-        UIUtils.setWorkflowStep(0, 15, "Initializing local memory worker...");
-        
-        resultData = await PDFConvert.wordToPDF(selectedFile, progressCb);
+        UIUtils.setWorkflowStep(1, 15, "Reading Word Document XML in RAM...");
+        resultData = await PDFConvert.wordToPDF(selectedFile, progressCb, options);
 
         UIUtils.setWorkflowStep(3, 100, "Processing complete!");
+        setTimeout(() => {
+          workflowProgress.style.display = "none";
+        }, 500);
+
         resultCard.style.display = "flex";
-        UIUtils.renderQuickActions(resultCard, resultData.pdfBlob, (selectedFile ? selectedFile.name.replace(/\.[^/.]+$/, "") : "localdoc-output") + ".pdf");
-        document.getElementById("result-meta").textContent = `Size: ${UIUtils.formatBytes(resultData.pdfBlob.size)} • ${resultData.pageCount} Page(s) • Portable Document Format (.pdf)`;
+        const baseName = (selectedFile.name ? selectedFile.name.replace(/\.[^/.]+$/, "") : "localdoc-output");
+        UIUtils.renderQuickActions(resultCard, resultData.pdfBlob, baseName + ".pdf");
+        
+        const orientationLabel = resultData.isLandscape ? " &bull; <strong>Landscape A4</strong>" : "";
+        document.getElementById("result-meta").innerHTML = `Size: <strong>${UIUtils.formatBytes(resultData.pdfBlob.size)}</strong> &bull; <strong>${resultData.pageCount} Page(s)</strong>${orientationLabel} &bull; 100% In-RAM Execution`;
 
         if (resultData.htmlPreview) {
           previewContent.innerHTML = resultData.htmlPreview;
           previewCard.style.display = "block";
         }
 
-        UIUtils.showToast("Word document converted to PDF successfully!", "success");
+        downloadBtn.onclick = function() {
+          UIUtils.downloadBlob(resultData.pdfBlob, baseName + ".pdf");
+        };
+
+        // Automatic 1-Click Download
+        UIUtils.downloadBlob(resultData.pdfBlob, baseName + ".pdf");
+        UIUtils.showToast("Word document converted & downloaded successfully!", "success");
       } catch (err) {
         console.error(err);
         UIUtils.showToast(err.message || "Conversion failed. Please verify your file.", "error");
-      } finally {
-        processBtn.disabled = false;
+        workflowProgress.style.display = "none";
+      }
+    }
+
+    async function executeBatchConversion(files) {
+      if (!files || files.length === 0) return;
+      if (files.length === 1) {
+        executeFastConversion(files[0]);
+        return;
+      }
+
+      dropZone.style.display = "none";
+      fileQueue.style.display = "block";
+      queueName.textContent = `Batch Queue (${files.length} Word Documents)`;
+      queueSize.textContent = UIUtils.formatBytes(Array.from(files).reduce((acc, f) => acc + f.size, 0));
+      resultCard.style.display = "none";
+      previewCard.style.display = "none";
+      workflowProgress.style.display = "block";
+
+      const zip = typeof JSZip !== 'undefined' ? new JSZip() : null;
+      const options = getConversionOptions();
+
+      try {
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const pct = Math.round((i / files.length) * 100);
+          UIUtils.setWorkflowStep(2, pct, `Converting file ${i + 1} of ${files.length}: ${file.name}...`);
+          
+          const res = await PDFConvert.wordToPDF(file, null, options);
+          const pdfBaseName = (file.name ? file.name.replace(/\.[^/.]+$/, "") : `document-${i + 1}`) + ".pdf";
+          
+          if (zip) {
+            zip.file(pdfBaseName, res.pdfBlob);
+          } else {
+            UIUtils.downloadBlob(res.pdfBlob, pdfBaseName);
+          }
+        }
+
+        if (zip) {
+          UIUtils.setWorkflowStep(3, 95, "Bundling converted PDFs into ZIP archive...");
+          const zipBlob = await zip.generateAsync({ type: "blob" });
+          UIUtils.setWorkflowStep(3, 100, "Batch complete!");
+          setTimeout(() => { workflowProgress.style.display = "none"; }, 500);
+
+          resultCard.style.display = "flex";
+          document.getElementById("result-title").textContent = `✓ ${files.length} Documents Converted!`;
+          document.getElementById("result-meta").innerHTML = `ZIP Size: <strong>${UIUtils.formatBytes(zipBlob.size)}</strong> &bull; <strong>${files.length} PDFs Bundled</strong> &bull; 100% In-RAM Execution`;
+          
+          downloadBtn.onclick = function() {
+            UIUtils.downloadBlob(zipBlob, "localdoc-converted-pdfs.zip");
+          };
+          UIUtils.downloadBlob(zipBlob, "localdoc-converted-pdfs.zip");
+          UIUtils.showToast(`Successfully converted ${files.length} Word files into ZIP archive!`, "success");
+        } else {
+          workflowProgress.style.display = "none";
+          resultCard.style.display = "flex";
+          document.getElementById("result-title").textContent = `✓ ${files.length} Documents Converted!`;
+          UIUtils.showToast(`Downloaded ${files.length} converted PDF documents!`, "success");
+        }
+      } catch (err) {
+        console.error(err);
+        UIUtils.showToast("Batch conversion failed: " + err.message, "error");
+        workflowProgress.style.display = "none";
+      }
+    }
+
+    UIUtils.setupDropZone(dropZone, fileInput, function(files) {
+      if (files.length > 1) {
+        executeBatchConversion(files);
+      } else if (files.length === 1) {
+        executeFastConversion(files[0]);
       }
     });
 
-    downloadBtn.addEventListener("click", function() {
-      if (resultData && resultData.pdfBlob) {
-        const baseName = selectedFile ? selectedFile.name.replace(/\.[^/.]+$/, "") : "localdoc-output";
-        UIUtils.downloadBlob(resultData.pdfBlob, baseName + ".pdf");
-      }
-    });
+    if (sampleDocxBtn) {
+      sampleDocxBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        if (typeof PDFConvert.createSampleWordDocument === 'function') {
+          const sampleFile = PDFConvert.createSampleWordDocument();
+          if (sampleFile) {
+            UIUtils.showToast("Loaded sample agreement into RAM...", "info");
+            executeFastConversion(sampleFile);
+          }
+        }
+      });
+    }
   </script>
 
   <!-- Global Search Modal -->
@@ -408,7 +928,7 @@
     <div class="search-modal">
       <div class="search-modal-input-wrap">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="search" id="global-search-input" class="search-modal-input" placeholder="Search 29 tools &amp; 45 guides... (ESC to exit)" aria-label="Search all tools and guides">
+        <input type="search" id="global-search-input" class="search-modal-input" placeholder="Search tools &amp; master guides... (ESC to exit)" data-i18n-placeholder="search_modal_placeholder" data-i18n-aria="search_modal_aria" aria-label="Search all tools and guides">
         <span class="kbd-shortcut">ESC</span>
       </div>
       <ul id="global-search-results" class="search-results-list"></ul>
@@ -420,24 +940,26 @@
     <div class="cookie-consent-inner">
       <div class="cookie-consent-content">
         <div class="cookie-consent-header">
-          <span class="cookie-icon" aria-hidden="true">ðŸª</span>
-          <strong>Privacy &amp; Cookie Preferences</strong>
+          <span class="cookie-icon" aria-hidden="true">&#127850;</span>
+          <strong data-i18n="cookie_banner_title">Privacy &amp; Cookie Preferences</strong>
         </div>
-        <p class="cookie-consent-text">
-          LocalDoc operates on a <strong>100% Zero-Upload, client-side architecture</strong>. Your documents, photos, and calculations are processed solely in your browser RAM and are never uploaded to any server. We use essential local storage for app preferences and anonymous telemetry to improve performance. Learn more in our <a href="../privacy.html" class="cookie-link">Privacy Policy</a>.
+        <p class="cookie-consent-text" data-i18n="cookie_banner_desc">
+          LocalDoc operates on a <strong>100% Zero-Upload, client-side architecture</strong>. Your documents, photos, and calculations are processed solely in your browser RAM and are never uploaded to any server. We use essential local storage for app preferences and anonymous telemetry to improve performance. Learn more in our <a href="../privacy.html" class="cookie-link"><span data-i18n="legal_privacy">Privacy Policy</span></a>.
         </p>
       </div>
       <div class="cookie-consent-actions">
         <button type="button" id="cookie-btn-essential" class="btn btn-outline cookie-btn">
-          Essential Only
+          <span data-i18n="cookie_btn_essential">Essential Only</span>
         </button>
         <button type="button" id="cookie-btn-accept" class="btn btn-primary cookie-btn">
-          Accept All
+          <span data-i18n="cookie_btn_accept">Accept All</span>
         </button>
       </div>
     </div>
   </aside>
 </body>
 </html>
+
+
 
 

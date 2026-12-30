@@ -1,134 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
   <defs>
-    <!-- Background Gradient -->
-    <linearGradient id="ld-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F172A" />
-      <stop offset="50%" stop-color="#0A1122" />
-      <stop offset="100%" stop-color="#020617" />
+    <!-- Facet 1: Top Luminous Sapphire -->
+    <linearGradient id="prism-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="60%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0369A1" />
     </linearGradient>
 
-    <!-- Outer Glow -->
-    <filter id="ld-glow" x="-20%" y="-20%" width="140%" height="140%">
+    <!-- Facet 2: Left Deep Cobalt -->
+    <linearGradient id="prism-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="50%" stop-color="#1E3A8A" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+
+    <!-- Facet 3: Right Vivid Emerald -->
+    <linearGradient id="prism-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="60%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#064E3B" />
+    </linearGradient>
+
+    <!-- Facet 4: Bottom Dynamic Cyan-Emerald -->
+    <linearGradient id="prism-bottom" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="50%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <!-- Center Core Shield Emblem Glow -->
+    <linearGradient id="prism-core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.4" />
+    </linearGradient>
+
+    <!-- Ambient Glow Filter -->
+    <filter id="prism-glow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="16" result="blur" />
       <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
-
-    <!-- Crystal Document Gradients -->
-    <linearGradient id="doc-primary" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="35%" stop-color="#0284C7" />
-      <stop offset="100%" stop-color="#034574" />
-    </linearGradient>
-
-    <linearGradient id="doc-facet" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.3" />
-    </linearGradient>
-
-    <linearGradient id="doc-fold" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284C7" />
-      <stop offset="50%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#BAE6FD" />
-    </linearGradient>
-
-    <!-- Scanner Aperture & Iris Gradients -->
-    <linearGradient id="iris-ring" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#34D399" />
-      <stop offset="50%" stop-color="#10B981" />
-      <stop offset="100%" stop-color="#065F46" />
-    </linearGradient>
-
-    <linearGradient id="laser-beam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0" />
-      <stop offset="25%" stop-color="#34D399" stop-opacity="0.7" />
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1" />
-      <stop offset="75%" stop-color="#34D399" stop-opacity="0.7" />
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
-    </linearGradient>
-
-    <linearGradient id="shield-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#10B981" />
-      <stop offset="100%" stop-color="#047857" />
-    </linearGradient>
-
-    <!-- Glint Shimmer -->
-    <linearGradient id="glass-glint" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" />
-      <stop offset="30%" stop-color="#FFFFFF" stop-opacity="0.1" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-    </linearGradient>
   </defs>
 
-  <!-- Base Squircle Container -->
-  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#ld-bg-grad)" stroke="#1E293B" stroke-width="6" />
+  <!-- Ambient Backdrop Glow -->
+  <circle cx="256" cy="256" r="180" fill="#0284C7" opacity="0.16" filter="url(#prism-glow)" />
+  <circle cx="280" cy="270" r="140" fill="#10B981" opacity="0.14" filter="url(#prism-glow)" />
 
-  <!-- Ambient Glow behind Document -->
-  <circle cx="230" cy="230" r="160" fill="#0284C7" opacity="0.18" filter="url(#ld-glow)" />
-  <circle cx="310" cy="310" r="130" fill="#10B981" opacity="0.22" filter="url(#ld-glow)" />
+  <!-- 3D Geometric Prism Geometry (Option 1 Concept) -->
+  <g transform="translate(256, 256)">
+    <!-- Base Drop Shadow -->
+    <path d="M0 -190 L165 -95 L165 95 L0 190 L-165 95 L-165 -95 Z" 
+          fill="#0B132B" opacity="0.25" transform="translate(0, 16)" />
 
-  <!-- Isometric Layered Geometric Document Body -->
-  <g id="crystal-document" transform="translate(18, 12)">
-    <!-- Back Crystal Drop Shadow / Depth Plane -->
-    <path d="M140 100 L310 100 L390 180 L390 380 C390 398 376 412 358 412 L140 412 C122 412 108 398 108 380 L108 132 C108 114 122 100 140 100 Z" 
-          fill="#071226" opacity="0.75" />
+    <!-- Top Left Facet (Cobalt Sapphire) -->
+    <path d="M0 -190 L-165 -95 L0 0 Z" fill="url(#prism-left)" stroke="#38BDF8" stroke-width="2" stroke-linejoin="round" />
 
-    <!-- Main Crystal Prism Document Slab -->
-    <path d="M152 92 L312 92 L388 168 L388 372 C388 390 374 404 356 404 L152 404 C134 404 120 390 120 372 L120 124 C120 106 134 92 152 92 Z" 
-          fill="url(#doc-primary)" stroke="#38BDF8" stroke-width="4" stroke-linejoin="round" />
+    <!-- Top Right Facet (Bright Electric Sapphire) -->
+    <path d="M0 -190 L165 -95 L0 0 Z" fill="url(#prism-top)" stroke="#7DD3FC" stroke-width="2" stroke-linejoin="round" />
 
-    <!-- Isometric Top-Left Reflective Facet -->
-    <path d="M124 126 C124 108 138 94 154 94 L310 94 L330 140 L160 380 L124 360 Z" 
-          fill="url(#glass-glint)" opacity="0.45" />
+    <!-- Bottom Right Facet (Vivid Emerald) -->
+    <path d="M165 -95 L165 95 L0 0 Z" fill="url(#prism-right)" stroke="#6EE7B7" stroke-width="2" stroke-linejoin="round" />
 
-    <!-- Folded Geometric Top-Right Flap -->
-    <path d="M312 92 L388 168 L328 168 C319 168 312 161 312 152 Z" 
-          fill="url(#doc-fold)" stroke="#BAE6FD" stroke-width="3" stroke-linejoin="round" />
-    <path d="M312 92 L388 168 L312 168 Z" fill="#034574" opacity="0.3" />
+    <!-- Bottom Left Facet (Luminous Cyan-Emerald) -->
+    <path d="M0 190 L-165 95 L0 0 Z" fill="url(#prism-bottom)" stroke="#38BDF8" stroke-width="2" stroke-linejoin="round" />
 
-    <!-- Optical Scanner Glass Frame & Sensor Ring -->
-    <g id="scanner-iris" transform="translate(254, 268)">
-      <!-- Outer Glass Housing Circle -->
-      <circle cx="0" cy="0" r="92" fill="#0B132B" stroke="#1E293B" stroke-width="5" />
-      <circle cx="0" cy="0" r="82" fill="#080E1E" stroke="url(#iris-ring)" stroke-width="4" stroke-dasharray="14 6" />
+    <!-- Bottom Center Right Facet -->
+    <path d="M0 190 L165 95 L0 0 Z" fill="url(#prism-right)" opacity="0.85" stroke="#34D399" stroke-width="2" stroke-linejoin="round" />
 
-      <!-- Optical Camera Aperture Blades (Geometric Pentagon / Hexagon Iris) -->
-      <polygon points="0,-64 55,-32 55,32 0,64 -55,32 -55,-32" fill="#0A1628" stroke="#38BDF8" stroke-width="2.5" />
-      <circle cx="0" cy="0" r="46" fill="#030A16" stroke="#10B981" stroke-width="3" />
-      
-      <!-- Inner Glowing Core Sensor -->
-      <circle cx="0" cy="0" r="28" fill="url(#iris-ring)" />
-      <circle cx="-8" cy="-8" r="8" fill="#FFFFFF" opacity="0.85" />
-      <circle cx="8" cy="8" r="4" fill="#A7F3D0" opacity="0.6" />
+    <!-- Left Lateral Facet -->
+    <path d="M-165 -95 L-165 95 L0 0 Z" fill="url(#prism-left)" opacity="0.9" stroke="#0284C7" stroke-width="2" stroke-linejoin="round" />
 
-      <!-- High-Tech Camera HUD Corner Brackets (Target Reticle) -->
-      <path d="M-60 -42 L-72 -42 L-72 -30" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" fill="none" />
-      <path d="M60 -42 L72 -42 L72 -30" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" fill="none" />
-      <path d="M-60 42 L-72 42 L-72 30" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" fill="none" />
-      <path d="M60 42 L72 42 L72 30" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" fill="none" />
+    <!-- Specular Light Sheen Triangle Across Top Edge -->
+    <path d="M0 -190 L-165 -95 L0 -120 Z" fill="#FFFFFF" opacity="0.35" />
+    <path d="M0 -190 L165 -95 L0 -120 Z" fill="#FFFFFF" opacity="0.45" />
 
-      <!-- Laser Scan Sweep Line across Viewfinder -->
-      <rect x="-92" y="-3" width="184" height="6" fill="url(#laser-beam)" />
-    </g>
+    <!-- Geometric Inner Prism Center Y-Triad (3-Fold Symmetry Axis) -->
+    <line x1="0" y1="0" x2="0" y2="-190" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+    <line x1="0" y1="0" x2="-165" y2="95" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+    <line x1="0" y1="0" x2="165" y2="95" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9" />
 
-    <!-- Zero-Upload Offline RAM Security Shield Badge (Bottom-Right) -->
-    <g id="security-shield" transform="translate(320, 334)">
-      <!-- Shield Drop Shadow -->
-      <path d="M38 0 C64 0 76 18 76 38 C76 68 44 94 38 98 C32 94 0 68 0 38 C0 18 12 0 38 0 Z" 
-            fill="#000000" opacity="0.55" transform="translate(0, 5)" />
-
-      <!-- Shield Base -->
-      <path d="M38 0 C64 0 76 18 76 38 C76 68 44 94 38 98 C32 94 0 68 0 38 C0 18 12 0 38 0 Z" 
-            fill="url(#shield-grad)" stroke="#A7F3D0" stroke-width="3.5" />
-
-      <!-- Bold White Lock Graphic inside Shield -->
-      <!-- Shackle -->
-      <path d="M28 36 V28 C28 22.5 32.5 18 38 18 C43.5 18 48 22.5 48 28 V36" 
-            fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
-      <!-- Lock Body -->
-      <rect x="22" y="34" width="32" height="26" rx="6" fill="#FFFFFF" />
-      <!-- Keyhole -->
-      <circle cx="38" cy="45" r="3.5" fill="#065F46" />
-      <path d="M38 46 L38 52" stroke="#065F46" stroke-width="2.5" stroke-linecap="round" />
-    </g>
+    <!-- Center Nucleus: Secure Zero-Upload Client Core -->
+    <circle cx="0" cy="0" r="16" fill="#FFFFFF" opacity="0.95" />
+    <circle cx="0" cy="0" r="8" fill="#0284C7" />
   </g>
 </svg>
